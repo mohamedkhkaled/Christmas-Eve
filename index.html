@@ -280,7 +280,31 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 .u-final-node .u-icon{font-size:38px}
 .u-detail-actions button:disabled{opacity:.65;cursor:default}
 @media(max-width:650px){.u-nodes{grid-template-columns:repeat(3,minmax(0,1fr))}.u-final-node{grid-column:1/-1}}
-</style></head>
+
+/* Real geographic map: Mansoura + Ras El Bar */
+.u-map-layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:16px;align-items:start;margin:12px auto 20px;direction:ltr}
+#uLeafletMap{height:min(68vh,650px);min-height:470px;width:100%;border:1px solid #e8d09a88;border-radius:24px;overflow:hidden;box-shadow:0 22px 55px #0008;background:#dce7e6;z-index:1}
+.leaflet-container{font-family:Cairo,system-ui,sans-serif}
+.leaflet-control-attribution{font-size:9px!important}
+.u-map-pin{width:39px;height:39px;border:2px solid #fff2d5;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:#183b4c;color:#fff4df;display:grid;place-items:center;box-shadow:0 5px 15px #0008;font-weight:800;font-size:14px}
+.u-map-pin span{transform:rotate(45deg)}
+.u-map-pin.done{background:#c39a55;color:#102333}
+.u-map-pin.locked{background:#52616b;color:#fff;opacity:.68}
+.u-map-pin.final{width:48px;height:48px;background:#a94e68;font-size:18px;border-color:#ffe6bb}
+.u-map-pin.final.locked{background:#65727a}
+.u-side-memories{direction:rtl;padding:18px 14px;border:1px solid #e8d09a66;border-radius:20px;background:#0b2639cc;color:#fff4df;box-shadow:0 15px 35px #0005}
+.u-side-memories h3{margin:0;color:#f3d79a;font-size:17px}
+.u-side-memories>p{font-size:11px;line-height:1.8;color:#b9cbd0;margin:5px 0 14px}
+.u-side-station{display:flex;width:100%;align-items:center;gap:9px;text-align:right;border:1px solid #ffffff35;background:#ffffff0b;color:#fff4df;border-radius:13px;padding:10px;margin:8px 0;font:inherit;cursor:pointer}
+.u-side-station:disabled{opacity:.4;cursor:not-allowed}
+.u-side-station b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#e8c987;color:#102333}
+.u-side-station small{display:block;color:#b9cbd0;font-size:10px}
+.u-node-popup{direction:rtl;color:#142638;font-family:Cairo,sans-serif;min-width:130px}
+.u-node-popup strong{display:block;font-size:13px}
+.u-node-popup small{font-size:11px;color:#52616b}
+@media(max-width:760px){.u-map-layout{grid-template-columns:1fr}.u-side-memories{order:2}#uLeafletMap{height:62vh;min-height:420px}.u-side-memories #uSideButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.u-side-station{margin:0;padding:8px}}
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+</head>
 <body><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
 <section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">A CHRISTMAS EVE EXPERIENCE · 2026</div><div class="cover-wrap" id="coverWrap"><div class="book-cover" id="bookCover"><div class="cover-spine"></div><div class="cover-content"><div class="cover-ornament">✦ ❄ ✦</div><div class="cover-kicker">A STORY OF US</div><h1>Our<br>Story</h1><div class="cover-rule"></div><p>2026</p><div class="cover-bottom">CHRISTMAS EVE</div></div></div><div class="cover-pages"></div></div><p class="hero-caption">فيه حكايات بتتحكي... وفيه حكايات لازم ندخل جواها.</p><button class="primary" id="begin">افتحي الكتاب وادخلي الحكاية</button><div class="tiny" style="margin-top:15px">تجربة تفاعلية ثلاثية الأبعاد</div></div></section>
@@ -291,6 +315,7 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 <section class="end" id="ending"><div class="final-card"><div class="eyebrow">THE LAST PAGE</div><h2>And that's our year…</h2><div class="tiny">آخر صفحة في حكاية 2026</div><div class="final-message" id="finalMessage"></div><div><button class="primary" id="replay">إعادة تشغيل الفويس</button></div><div class="audio-status" id="audioStatus">الصوت هيبدأ مع ظهور أول حرف من الرسالة.</div><audio id="voice" preload="auto" src="assets/Christmas%20eve.mp3"></audio></div></section>
 </div>
 <div class="footer">Made of memories ✦ Christmas Eve 2026</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const stories = [
 {n:1,name:"يناير",desc:"بداية مش سهلة، ورجوع في آخر الشهر.",text:"بصراحة مفيش حاجة حصلت في الشهر ده أصلًا، إحنا رجعنا نتكلم في آخره 😂 قبلها كنا مبنتكلمش وقاطعين مع بعض، عشان كنتِ عاملالي بلوك بسبب إني كنت بهزر معاكي وإنتِ تعبانة وعندك برد. كانت فترة وحشة بالنسبالنا، وبداية سنة مش أحسن حاجة خالص، بس أهو حتى يناير اللي مكنش فيه ذكريات كتير كان بداية رجوعنا لبعض تاني 😂❤️",photos:0},
@@ -420,33 +445,64 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  root.innerHTML=`
  <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><div>2026 · TWELVE WORLDS</div></div>
  <section class="u-landing" id="uLanding"><div class="u-kicker">A YEAR MADE OF LITTLE WORLDS</div><div class="u-orbit"></div><h1>Memory Universe</h1><p>سنة كاملة، وكل شهر فيها عالم صغير مليان تفاصيل وذكريات. الرحلة مستنياكي…</p><button class="u-btn" id="uStart">ابدئي الرحلة ✦</button></section>
- <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>ابدئي من المحطة الأولى، وكمّلي الشهور بالترتيب لحد الرسالة الأخيرة.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div><div class="u-island"><div class="u-route"></div><div class="u-nodes" id="uNodes"></div></div><div class="u-map-foot">✦ كمّلي كل محطة عشان تفتحي اللي بعدها ✦</div></section>
+ <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>خريطة حقيقية للمنصورة ورأس البر، والمحطات بتتفتح بالترتيب.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div><div class="u-map-layout"><div id="uLeafletMap" aria-label="خريطة المنصورة ورأس البر"></div><aside class="u-side-memories" id="uSideMemories"><h3>ذكريات من غير موقع</h3><p>محطات جانبية خارج مسار الخريطة</p><div id="uSideButtons"></div></aside></div><div class="u-map-foot">✦ الخيط الذهبي بيربط المحطات بالترتيب · اضغطي على أي محطة متاحة ✦</div></section>
  <div class="u-panel" id="uPanel"><article class="u-detail" id="uDetail"><button class="u-close" id="uClose" aria-label="إغلاق">×</button><div id="uDetailBody"></div></article></div>`;
  document.body.append(root);
- const icons=['❄️','🏡','🎬','🚉','📱','🏕️','🌊','🌅','🌙','🍂','✨','🎄'];
- const themes=['ثلج وبداية جديدة','دفا البيت','ليلة سينما','طريق وحنين','رسائل بعيدة','يوم مختلف','بحر وغروب','سماء صيفية','ليالي هادية','ألوان الخريف','نجوم وذكريات','ليلة كريسماس'];
- const nodes=document.getElementById('uNodes');
- // Every new visit starts from station 1; progress is kept only during this visit.
- const completed=new Set();
- const monthButtons=[];
- function updateMap(){
-  monthButtons.forEach((b,i)=>{
-   const n=i+1,done=completed.has(n),unlocked=n<=completed.size+1;
-   b.disabled=!unlocked;b.classList.toggle('is-locked',!unlocked);b.classList.toggle('is-done',done);
-   const small=b.querySelector('small');if(small)small.textContent=done?'✓ اكتملت المحطة':unlocked?'محطة '+n+' · متاحة':'🔒 المحطة '+n;
-  });
-  const finalUnlocked=completed.size===12;
-  last.disabled=!finalUnlocked;last.classList.toggle('is-locked',!finalUnlocked);last.classList.toggle('is-done',finalUnlocked);
-  const progress=document.getElementById('uProgress');if(progress)progress.textContent='أنجزتِ '+completed.size+' من 12 محطة';
- }
- stories.forEach((st,i)=>{
-  const b=document.createElement('button');b.className='u-node';b.type='button';
-  b.innerHTML='<span class="u-station-number">'+(i+1)+'</span><span class="u-icon">'+icons[i]+'</span><strong>'+st.name+'</strong><small></small>';
-  b.addEventListener('click',()=>{if(!b.disabled)openStory(st)});nodes.append(b);monthButtons.push(b);
- });
  const panel=document.getElementById('uPanel'),body=document.getElementById('uDetailBody');
+ const completed=new Set(),sideButtons=[],mapMarkers={};
+ let map=null;
+ const mapStops=[
+  {n:3,title:'Galaxy · مول الجامعة بلازا',coords:[31.0409,31.3568]},
+  {n:6,title:'Shelter · المشاية السفلية',coords:[31.0423,31.3768]},
+  {n:7,title:'رأس البر · البحر',coords:[31.5018,31.8397]},
+  {n:8,title:'Galaxy · الجزيرة بلازا',coords:[31.0444,31.3802]},
+  {n:9,title:'Cascade · برج النجوم',coords:[31.0462,31.3831]},
+  {n:10,title:'QWEST',coords:[31.0480,31.3792]},
+  {n:10,title:'Sequoia Cafe',coords:[31.0418,31.3658]},
+  {n:11,title:'Terras · مركب بيراميزا',coords:[31.0428,31.3778]},
+  {n:12,title:'Seemore · توريل',coords:[31.0495,31.3847]},
+  {n:13,title:'النهاية',coords:[31.0430,31.3710]}
+ ];
+ function unlocked(n){return n<=completed.size+1;}
+ function markerIcon(n,done,locked,final=false){
+  const cls=(done?'done ':'')+(locked?'locked ':'')+(final?'final':'');
+  const label=final?'♥':String(n);
+  return L.divIcon({className:'',html:'<div class="u-map-pin '+cls+'"><span>'+label+'</span></div>',iconSize:final?[48,48]:[39,39],iconAnchor:final?[24,43]:[19,35]});
+ }
+ function initMap(){
+  if(map||!window.L)return;
+  map=L.map('uLeafletMap',{scrollWheelZoom:false}).setView([31.26,31.59],9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  const routeCoords=mapStops.map(x=>x.coords);
+  L.polyline(routeCoords,{color:'#c99d50',weight:4,opacity:.95,dashArray:'9 9',lineCap:'round'}).addTo(map);
+  mapStops.forEach(stop=>{
+   const marker=L.marker(stop.coords,{icon:markerIcon(stop.n,false,stop.n!==13)}).addTo(map);
+   marker.bindPopup('<div class="u-node-popup"><strong>المحطة '+stop.n+' · '+stop.title+'</strong><small>اضغطي لفتح الذكرى</small></div>');
+   marker.on('click',()=>{
+    if(stop.n===13){if(completed.size===12)openFinal();return;}
+    if(unlocked(stop.n))openStory(stories[stop.n-1]);
+   });
+   (mapMarkers[stop.n]||(mapMarkers[stop.n]=[])).push({marker,stop});
+  });
+  map.fitBounds(L.latLngBounds(mapStops.map(x=>x.coords)).pad(.16));
+  updateMap();
+ }
+ function updateMap(){
+  Object.keys(mapMarkers).forEach(key=>{
+   const n=Number(key),done=completed.has(n),locked=n===13?completed.size!==12:!unlocked(n);
+   mapMarkers[n].forEach(({marker})=>marker.setIcon(markerIcon(n,done,locked,n===13)));
+  });
+  sideButtons.forEach(({button,n})=>{
+   button.disabled=!unlocked(n);
+   button.querySelector('small').textContent=completed.has(n)?'✓ اكتملت':unlocked(n)?'متاحة':'🔒 مقفولة';
+  });
+  const progress=document.getElementById('uProgress');
+  if(progress)progress.textContent='أنجزتِ '+completed.size+' من 12 محطة';
+ }
  document.getElementById('uStart').addEventListener('click',()=>{
-  document.getElementById('uLanding').style.display='none';document.getElementById('uMap').style.display='block';
+  document.getElementById('uLanding').style.display='none';
+  document.getElementById('uMap').style.display='block';
+  initMap();setTimeout(()=>map&&map.invalidateSize(),180);
   window.scrollTo({top:0,behavior:'smooth'});
  });
  function openStory(st){
@@ -455,49 +511,43 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   const pics=(photoFiles[st.n]||[]).map(file=>'<img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من '+st.name+'" loading="lazy" onerror="this.remove()">').join('');
   const monthMoment=st.n>=8&&st.n<=11?moments[st.n-8]:null;
   body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(monthMoment?'<section class="u-month-moment"><div class="u-detail-kicker">A MEMORY FROM THIS MONTH</div><h3></h3><div class="u-story u-month-moment-text"></div></section>':'')+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uComplete">'+(completed.has(st.n)?'✓ المحطة مكتملة':'إنهاء المحطة وفتح التالية ←')+'</button></div>';
-  const storyText=body.querySelector('.u-story');
-  storyText.textContent=st.text;
+  body.querySelector('.u-story').textContent=st.text;
   if(monthMoment){body.querySelector('.u-month-moment h3').textContent=monthMoment.title;body.querySelector('.u-month-moment-text').textContent=monthMoment.text;}
   body.querySelector('#uBack').onclick=closePanel;
   const completeButton=body.querySelector('#uComplete');
   completeButton.disabled=completed.has(st.n);
   completeButton.onclick=()=>{
    if(st.n!==completed.size+1||completed.has(st.n))return;
-   completed.add(st.n);
-   closePanel();updateMap();window.scrollTo({top:0,behavior:'smooth'});
+   completed.add(st.n);closePanel();updateMap();window.scrollTo({top:0,behavior:'smooth'});
   };
   panel.classList.add('open');document.body.style.overflow='hidden';
  }
- function closePanel(){panel.classList.remove('open');document.body.style.overflow=''}
- document.getElementById('uClose').onclick=closePanel;
- panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
- const last=document.createElement('button');last.className='u-node u-final-node';last.type='button';last.innerHTML='<span class="u-station-number">13</span><span class="u-icon">💌</span><strong>الرسالة الأخيرة</strong><small>المحطة الأخيرة</small>';
- last.addEventListener('click',()=>{
+ function openFinal(){
   if(completed.size!==12)return;
-  body.innerHTML='<div class="u-final" style="display:block"><div class="u-detail-kicker">STATION 13 · THE LAST DESTINATION</div><h2>وصلنا لآخر الرحلة…</h2><div class="u-final-text"></div><div class="u-detail-actions" style="justify-content:center"><button id="uPlay">تشغيل التسجيل الصوتي</button><button id="uBack">العودة للخريطة</button></div><p class="u-pending" id="uAudioStatus">التسجيل جاهز لما تضغطي تشغيل.</p></div>';
-  const finalMessage=body.querySelector('.u-final-text');
-  finalMessage.textContent=finalText;
-  finalMessage.style.cursor='pointer';
-  finalMessage.title='اضغط على الرسالة لتشغيل التسجيل الصوتي';
-   finalMessage.addEventListener('click',()=>playMemoryVoice(body.querySelector('#uAudioStatus')));
+  body.innerHTML='<div class="u-final" style="display:block"><div class="u-detail-kicker">STATION 13 · THE LAST DESTINATION</div><h2>وصلنا لآخر الرحلة…</h2><div class="u-final-text"></div><div class="u-detail-actions" style="justify-content:center"><button id="uBack">العودة للخريطة</button></div><p class="u-pending" id="uAudioStatus">جاري تشغيل التسجيل...</p></div>';
+  body.querySelector('.u-final-text').textContent=finalText;
   body.querySelector('#uBack').onclick=closePanel;
-  body.querySelector('#uPlay').onclick=()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغطي تشغيل مرة تانية.')};
   panel.classList.add('open');document.body.style.overflow='hidden';
-  // Start audio immediately from the user's tap on station 13 itself.
   playMemoryVoice(body.querySelector('#uAudioStatus'));
+ }
+ function closePanel(){panel.classList.remove('open');document.body.style.overflow='';}
+ document.getElementById('uClose').onclick=closePanel;
+ panel.addEventListener('click',e=>{if(e.target===panel)closePanel();});
+ const side=document.getElementById('uSideButtons');
+ [1,2,4,5].forEach(n=>{
+  const st=stories[n-1],button=document.createElement('button');
+  button.className='u-side-station';button.innerHTML='<b>'+n+'</b><span>'+st.name+'<small>محطة جانبية</small></span>';
+  button.addEventListener('click',()=>{if(!button.disabled)openStory(st);});
+  side.append(button);sideButtons.push({button,n});
  });
- nodes.append(last);updateMap();
- // All four special memories now live inside their correct month worlds (August–November).
- // Keep the audio element outside hidden page containers so mobile browsers can play it reliably.
  const audio=document.getElementById('voice');
  if(audio){audio.style.display='none';document.body.append(audio);}
  function playMemoryVoice(status){
   if(!audio)return;
   if(status)status.textContent='جاري تشغيل التسجيل...';
-  audio.pause();
-  try{audio.currentTime=0;}catch(e){}
+  audio.pause();try{audio.currentTime=0;}catch(e){}
   const playback=audio.play();
-  if(playback&&playback.then)playback.then(()=>{if(status)status.textContent='التسجيل شغال ❤️';}).catch(()=>{if(status)status.textContent='تعذر تشغيل التسجيل. تأكد من الصوت وحاول مرة تانية.';});
+  if(playback&&playback.then)playback.then(()=>{if(status)status.textContent='التسجيل شغال';}).catch(()=>{if(status)status.textContent='تعذر تشغيل التسجيل. اضغطي على المحطة 13 مرة تانية.';});
  }
-})();
+})();;
 </script></body></html>
