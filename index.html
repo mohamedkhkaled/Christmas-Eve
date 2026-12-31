@@ -499,7 +499,8 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  function playMemoryVoice(status){
   if(!audio)return;
   if(status)status.textContent='جاري تشغيل التسجيل...';
-  audio.pause();audio.currentTime=0;audio.load();
+  audio.pause();
+  try{audio.currentTime=0;}catch(e){}
   const playback=audio.play();
   if(playback&&playback.then)playback.then(()=>{if(status)status.textContent='التسجيل شغال ❤️';}).catch(()=>{if(status)status.textContent='تعذر تشغيل التسجيل. تأكد من الصوت وحاول مرة تانية.';});
  }
