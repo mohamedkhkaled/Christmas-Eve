@@ -119,6 +119,59 @@ header{position:absolute;top:0;left:0;right:0;z-index:8;background:linear-gradie
  .book-controls{gap:8px;margin-top:13px}
  .book-controls button{padding:9px 13px;font-size:12px}
 }
+
+/* Real facing-page book layout: one continuous spread, with a physical leaf flip */
+#chapters{padding:65px 10px 25px}
+.book-shell{width:min(96vw,1120px);height:min(76svh,760px);min-height:510px;margin:3vh auto 0;padding:0;background:transparent;border:0;box-shadow:none;perspective:2400px}
+.book-shell:before,.book-shell:after{display:none}
+.book-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d;border-radius:10px 18px 18px 10px;background:linear-gradient(90deg,#785b36,#e8d9b8 2%,#fff7e7 49.4%,#98794f 50%,#fff7e7 50.6%,#e8d9b8 98%,#785b36);box-shadow:0 32px 75px #000b,0 6px 0 #8b6b40;overflow:visible}
+.static-page{position:relative;min-width:0;height:100%;overflow:hidden;padding:clamp(16px,2.7vw,36px);background:linear-gradient(90deg,#e5d7b9,#fff8e9 8%,#fff8e9 94%,#d8c6a2);color:#453728}
+.left-page{border-radius:10px 0 0 10px;box-shadow:inset -14px 0 20px #806b4922}
+.right-page{border-radius:0 16px 16px 0;box-shadow:inset 14px 0 20px #806b4922}
+.book-gutter{position:absolute;z-index:8;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);background:linear-gradient(90deg,#9b8056,#fff1d6 40%,#9a7c50);box-shadow:0 0 13px #4d392655;pointer-events:none}
+.printed-page{height:100%;position:relative;overflow:auto;padding-bottom:28px;scrollbar-width:thin}
+.printed-page>.chapter,.printed-page>.final-card{min-height:100%;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#453728}
+.printed-page .chapter-head{gap:10px;border-bottom:1px solid #b9a47e66;padding-bottom:12px;margin-bottom:14px}
+.printed-page .chapter-head .number{width:36px;height:36px;font-size:11px;color:#987342;border-color:#b99a6577}
+.printed-page h2,.printed-page h3{color:#765735}
+.printed-page small,.printed-page .story,.printed-page .note{color:#544638}
+.printed-page .chapter h2{font-size:clamp(19px,2.6vw,28px)}
+.printed-page .story{font-size:clamp(12px,1.45vw,15px);line-height:1.9}
+.printed-page .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
+.printed-page .photo{aspect-ratio:4/3;min-height:70px;padding:0;border:1px solid #ad956c;background:#d8c7a5}
+.printed-page .final-card{padding:8px 4px;text-align:center}
+.printed-page .final-card h2{font-size:clamp(22px,3vw,34px);color:#8a673d}
+.printed-page .final-message{font-size:clamp(11px,1.25vw,14px);line-height:1.8;margin:12px auto;color:#493b2b}
+.printed-page .audio-status{color:#79664b}
+.folio{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#a1875c;font:9px 'Playfair Display',serif;letter-spacing:2px}
+.book-dedication{height:100%;border:1px solid #c7b28a88;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#7d6543}
+.dedication-mark{font-size:30px;color:#b18c53}
+.book-dedication h2{font:700 clamp(24px,4vw,42px) 'Playfair Display',serif;margin:20px 0;color:#765735}
+.book-dedication p{font-size:13px;line-height:2;color:#86765e}
+.book-dedication small{margin-top:auto;font:10px 'Playfair Display',serif;letter-spacing:2px;color:#a78a5c}
+.turning-leaf{position:absolute;z-index:7;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none}
+.turning-leaf.flip-forward{animation:physicalFlip 1.05s cubic-bezier(.35,.05,.2,1) forwards}
+.turning-leaf.flip-back{transform:rotateY(-180deg);animation:physicalFlipBack 1.05s cubic-bezier(.35,.05,.2,1) forwards}
+.turn-face{position:absolute;inset:0;overflow:hidden;padding:clamp(16px,2.7vw,36px);backface-visibility:hidden;background:linear-gradient(90deg,#e5d7b9,#fff8e9 7%,#fff8e9 95%,#d8c6a2);color:#453728;box-shadow:inset 0 0 18px #806b4922}
+.turn-face.turn-back{transform:rotateY(180deg);background:linear-gradient(90deg,#d8c6a2,#fff8e9 7%,#fff8e9 95%,#e5d7b9)}
+.turn-face .printed-page{height:100%}
+@keyframes physicalFlip{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes physicalFlipBack{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
+@media(max-width:650px){
+ #chapters{padding:62px 4px 20px}
+ .book-shell{width:98vw;height:74svh;min-height:500px;margin:2vh auto 0}
+ .static-page,.turn-face{padding:10px 9px}
+ .book-gutter{width:13px}
+ .printed-page .chapter-head{gap:7px;padding-bottom:8px;margin-bottom:9px}
+ .printed-page .chapter-head .number{width:28px;height:28px}
+ .printed-page .chapter h2{font-size:18px}
+ .printed-page .story{font-size:11px;line-height:1.75}
+ .printed-page .gallery{grid-template-columns:1fr;gap:5px}
+ .printed-page .photo{aspect-ratio:16/9;max-height:120px}
+ .book-dedication{padding:8px}
+ .book-dedication h2{font-size:23px}
+ .book-dedication p{font-size:10px}
+}
 </style></head>
 <body><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
@@ -181,35 +234,71 @@ momentSection.innerHTML='<article class="chapter"><div class="chapter-head"><div
 list.append(momentSection);
 const ending=document.getElementById('ending');
 ending.classList.remove('end');ending.classList.add('section');ending.id='last-page';
+
+const ending=document.getElementById('ending');
+ending.classList.remove('end');ending.classList.add('section');ending.id='last-page';ending.style.display='none';
 const sourcePages=[...list.querySelectorAll(':scope > .section'),ending];
-ending.style.display='none';
-const book=document.createElement('div');book.className='book-shell';book.innerHTML='<div class="book-left"><div class="book-left-inner"><div class="orn">✦ ❄ ✦</div><h2>Our Story</h2><p>اثنا عشر شهرًا<br>وتفاصيل كتير<br>وذكريات لسه عايشة.</p><div class="leafmark">CHRISTMAS EVE · 2026</div></div></div><div class="page-stack" id="pageStack"></div>';
+const pageContents=sourcePages.map(section=>section.querySelector('.chapter,.final-card').cloneNode(true));
+const book=document.createElement('div');book.className='book-shell';
+book.innerHTML='<div class="book-spread"><div class="static-page left-page" id="leftPage"></div><div class="static-page right-page" id="rightPage"></div><div class="turning-leaf" id="turningLeaf"><div class="turn-face turn-front" id="turnFront"></div><div class="turn-face turn-back" id="turnBack"></div></div><div class="book-gutter"></div></div>';
 list.parentNode.insertBefore(book,list);
-const stack=book.querySelector('#pageStack');
-sourcePages.forEach((section,i)=>{
- const leaf=document.createElement('div');leaf.className='book-leaf';leaf.dataset.page=i;
- const front=document.createElement('div');front.className='book-face front';
- const content=section.querySelector('.chapter,.final-card');
- front.append(content.cloneNode(true));
- const back=document.createElement('div');back.className='book-face back';
- back.innerHTML='<div class="back-art"><span>✦</span><strong>'+ (i<12?stories[i].name:i===12?'Our Little Moments':'The Last Page') +'</strong><small>OUR STORY · 2026</small><span style="margin-top:22px;font-size:22px">❄</span></div>';
- leaf.append(front,back);stack.append(leaf);
-});
-const leaves=[...stack.children];let pageIndex=0;
-leaves.forEach((leaf,i)=>{leaf.style.zIndex=String(leaves.length-i);leaf.addEventListener('click',()=>{if(i===pageIndex)turnNext();else if(i===pageIndex-1)turnPrevious();});});
+const leftPage=book.querySelector('#leftPage'),rightPage=book.querySelector('#rightPage'),turningLeaf=book.querySelector('#turningLeaf');
+function makePage(content,number){
+ const wrap=document.createElement('div');wrap.className='printed-page';
+ const copy=content.cloneNode(true);wrap.append(copy);
+ const folio=document.createElement('div');folio.className='folio';folio.textContent=String(number).padStart(2,'0')+'  ·  OUR STORY';wrap.append(folio);
+ return wrap;
+}
+const dedication=document.createElement('div');dedication.className='book-dedication';
+dedication.innerHTML='<div class="dedication-mark">✦ ❄ ✦</div><h2>Our Story</h2><p>اثنا عشر شهرًا<br>وتفاصيل كتير<br>وذكريات لسه عايشة.</p><small>CHRISTMAS EVE · 2026</small>';
+leftPage.append(dedication);rightPage.append(makePage(pageContents[0],1));
+let pageIndex=0,turning=false;
+function updateBook(){
+ document.getElementById('pageCount').textContent=(pageIndex+1)+' / '+pageContents.length;
+ document.getElementById('prevPage').disabled=pageIndex===0||turning;
+ document.getElementById('nextPage').disabled=pageIndex===pageContents.length||turning;
+ if(pageIndex===pageContents.length-1)revealFinal();
+}
+function turnNext(){
+ if(turning||pageIndex>=pageContents.length)return;
+ turning=true;
+ turningLeaf.innerHTML='<div class="turn-face turn-front" id="turnFront"></div><div class="turn-face turn-back" id="turnBack"></div>';
+ turningLeaf.querySelector('#turnFront').append(makePage(pageContents[pageIndex],pageIndex+1));
+ if(pageIndex+1<pageContents.length)turningLeaf.querySelector('#turnBack').append(makePage(pageContents[pageIndex+1],pageIndex+2));
+ turningLeaf.classList.remove('flip-back');turningLeaf.classList.add('flip-forward');
+ window.setTimeout(()=>{
+   leftPage.innerHTML='';leftPage.append(makePage(pageContents[pageIndex],pageIndex+1));
+   pageIndex++;
+   rightPage.innerHTML='';
+   if(pageIndex+1<pageContents.length)rightPage.append(makePage(pageContents[pageIndex+1],pageIndex+2));
+   else rightPage.append(makePage(pageContents[pageIndex],pageIndex+1));
+   turningLeaf.classList.remove('flip-forward');turningLeaf.innerHTML='';
+   turning=false;updateBook();
+ },1050);
+}
+function turnPrevious(){
+ if(turning||pageIndex===0)return;
+ turning=true;
+ turningLeaf.innerHTML='<div class="turn-face turn-front" id="turnFront"></div><div class="turn-face turn-back" id="turnBack"></div>';
+ turningLeaf.querySelector('#turnFront').append(makePage(pageContents[pageIndex],pageIndex+1));
+ turningLeaf.querySelector('#turnBack').append(makePage(pageContents[pageIndex-1],pageIndex));
+ turningLeaf.classList.remove('flip-forward');turningLeaf.classList.add('flip-back');
+ window.setTimeout(()=>{
+   pageIndex--;
+   rightPage.innerHTML='';rightPage.append(makePage(pageContents[pageIndex],pageIndex+1));
+   leftPage.innerHTML='';
+   if(pageIndex===0)leftPage.append(dedication);
+   else leftPage.append(makePage(pageContents[pageIndex-1],pageIndex));
+   turningLeaf.classList.remove('flip-back');turningLeaf.innerHTML='';
+   turning=false;updateBook();
+ },1050);
+}
 const controls=document.createElement('div');controls.className='book-controls';
 controls.innerHTML='<button id="prevPage" type="button">رجوع</button><span id="pageCount"></span><button id="nextPage" type="button">قلّبي الصفحة</button>';
 book.after(controls);
-function updateBook(){
- document.getElementById('pageCount').textContent=(pageIndex+1)+' / '+leaves.length;
- document.getElementById('prevPage').disabled=pageIndex===0;
- document.getElementById('nextPage').disabled=pageIndex===leaves.length;
- if(pageIndex===leaves.length-1)revealFinal();
-}
-function turnNext(){if(pageIndex>=leaves.length)return;leaves[pageIndex].classList.add('turned');pageIndex++;updateBook();}
-function turnPrevious(){if(pageIndex<=0)return;pageIndex--;leaves[pageIndex].classList.remove('turned');updateBook();}
 document.getElementById('prevPage').addEventListener('click',turnPrevious);
 document.getElementById('nextPage').addEventListener('click',turnNext);
+book.addEventListener('click',e=>{if(turning)return;const r=book.getBoundingClientRect();if(e.clientX>r.left+r.width/2)turnNext();else turnPrevious();});
 updateBook();
 document.getElementById('begin').addEventListener('click',()=>{const home=document.getElementById('home');home.classList.add('opening');setTimeout(()=>{home.style.display='none';document.getElementById('chapters').style.display='block';document.getElementById('chapters').scrollIntoView({behavior:'smooth'});},850);});
 let audioStarted=false;
