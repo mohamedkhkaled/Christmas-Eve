@@ -269,6 +269,17 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 .u-final-text{text-align:right;white-space:pre-line;line-height:2.1;color:#f4e7d2;font-size:14px}
 @media(max-width:650px){.u-nodes{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.u-node{min-height:105px;border-radius:18px}.u-node .u-icon{font-size:26px}.u-island{padding:22px 10px;min-height:460px}.u-node:nth-child(n){transform:none}.u-story{font-size:14px}.u-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.u-photos img{max-height:230px}}
 .u-month-moment{margin-top:26px;padding:20px;border:1px solid rgba(241,211,156,.28);border-radius:18px;background:rgba(255,255,255,.045)}.u-month-moment h3{color:#f1d39c;margin:8px 0 12px;font-size:1.25rem}.u-month-moment-text{white-space:pre-wrap;line-height:2}
+.u-progress{display:inline-block;margin-top:8px;padding:8px 16px;border:1px solid #e7cf9677;border-radius:99px;color:#f4dba8;font-size:13px;background:#ffffff0d}
+.u-nodes{grid-template-columns:repeat(4,minmax(0,1fr));}
+.u-node{position:relative}
+.u-station-number{position:absolute;top:8px;left:10px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#f0d49a;color:#142b3a}
+.u-node.is-locked{opacity:.42;filter:grayscale(.65);cursor:not-allowed;background:linear-gradient(150deg,#53616a55,#101d2b99);border-style:dashed}
+.u-node.is-done{border-color:#f0d49a;background:linear-gradient(150deg,#d7b77555,#0b354499);box-shadow:0 0 22px #eacb7a33}
+.u-node:disabled{cursor:not-allowed}
+.u-final-node{grid-column:1/-1;max-width:260px;width:100%;justify-self:center;min-height:145px;border:1px solid #f0d49a99}
+.u-final-node .u-icon{font-size:38px}
+.u-detail-actions button:disabled{opacity:.65;cursor:default}
+@media(max-width:650px){.u-nodes{grid-template-columns:repeat(3,minmax(0,1fr))}.u-final-node{grid-column:1/-1}}
 </style></head>
 <body><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
@@ -409,16 +420,31 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  root.innerHTML=`
  <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><div>2026 · TWELVE WORLDS</div></div>
  <section class="u-landing" id="uLanding"><div class="u-kicker">A YEAR MADE OF LITTLE WORLDS</div><div class="u-orbit"></div><h1>Memory Universe</h1><p>سنة كاملة، وكل شهر فيها عالم صغير مليان تفاصيل وذكريات. الرحلة مستنياكي…</p><button class="u-btn" id="uStart">ابدئي الرحلة ✦</button></section>
- <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">CHOOSE A MEMORY WORLD</div><h2>خريطة الذكريات</h2><p>كل جزيرة وراها حكاية. اختاري الشهر وادخلي عالمه.</p></div><div class="u-island"><div class="u-route"></div><div class="u-nodes" id="uNodes"></div></div><div class="u-map-foot">✦ اضغطي على أي جزيرة عشان تكتشفي ذكرياتها ✦</div></section>
+ <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>ابدئي من المحطة الأولى، وكمّلي الشهور بالترتيب لحد الرسالة الأخيرة.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div><div class="u-island"><div class="u-route"></div><div class="u-nodes" id="uNodes"></div></div><div class="u-map-foot">✦ كمّلي كل محطة عشان تفتحي اللي بعدها ✦</div></section>
  <div class="u-panel" id="uPanel"><article class="u-detail" id="uDetail"><button class="u-close" id="uClose" aria-label="إغلاق">×</button><div id="uDetailBody"></div></article></div>`;
  document.body.append(root);
  const icons=['❄️','🏡','🎬','🚉','📱','🏕️','🌊','🌅','🌙','🍂','✨','🎄'];
  const themes=['ثلج وبداية جديدة','دفا البيت','ليلة سينما','طريق وحنين','رسائل بعيدة','يوم مختلف','بحر وغروب','سماء صيفية','ليالي هادية','ألوان الخريف','نجوم وذكريات','ليلة كريسماس'];
  const nodes=document.getElementById('uNodes');
+ const progressKey='memoryUniverseCompleted2026';
+ let completedStations=[];
+ try{completedStations=JSON.parse(localStorage.getItem(progressKey)||'[]').filter(n=>Number.isInteger(n)&&n>=1&&n<=12)}catch(e){completedStations=[]}
+ const completed=new Set(completedStations);
+ const monthButtons=[];
+ function updateMap(){
+  monthButtons.forEach((b,i)=>{
+   const n=i+1,done=completed.has(n),unlocked=n<=completed.size+1;
+   b.disabled=!unlocked;b.classList.toggle('is-locked',!unlocked);b.classList.toggle('is-done',done);
+   const small=b.querySelector('small');if(small)small.textContent=done?'✓ اكتملت المحطة':unlocked?'محطة '+n+' · متاحة':'🔒 المحطة '+n;
+  });
+  const finalUnlocked=completed.size===12;
+  last.disabled=!finalUnlocked;last.classList.toggle('is-locked',!finalUnlocked);last.classList.toggle('is-done',finalUnlocked);
+  const progress=document.getElementById('uProgress');if(progress)progress.textContent='أنجزتِ '+completed.size+' من 12 محطة';
+ }
  stories.forEach((st,i)=>{
   const b=document.createElement('button');b.className='u-node';b.type='button';
-  b.innerHTML='<span class="u-icon">'+icons[i]+'</span><strong>'+st.name+'</strong><small>'+themes[i]+'</small>';
-  b.addEventListener('click',()=>openStory(st));nodes.append(b);
+  b.innerHTML='<span class="u-station-number">'+(i+1)+'</span><span class="u-icon">'+icons[i]+'</span><strong>'+st.name+'</strong><small></small>';
+  b.addEventListener('click',()=>{if(!b.disabled)openStory(st)});nodes.append(b);monthButtons.push(b);
  });
  const panel=document.getElementById('uPanel'),body=document.getElementById('uDetailBody');
  document.getElementById('uStart').addEventListener('click',()=>{
@@ -426,28 +452,36 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   window.scrollTo({top:0,behavior:'smooth'});
  });
  function openStory(st){
+  if(st.n>completed.size+1||st.n<1)return;
   const folder=String(st.n).padStart(2,'0')+'-'+['january','february','march','april','may','june','july','august','september','october','november','december'][st.n-1];
   const pics=(photoFiles[st.n]||[]).map(file=>'<img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من '+st.name+'" loading="lazy" onerror="this.remove()">').join('');
   const monthMoment=st.n>=8&&st.n<=11?moments[st.n-8]:null;
-  body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(monthMoment?'<section class="u-month-moment"><div class="u-detail-kicker">A MEMORY FROM THIS MONTH</div><h3></h3><div class="u-story u-month-moment-text"></div></section>':'')+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uNext">العالم التالي ←</button></div>';
+  body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(monthMoment?'<section class="u-month-moment"><div class="u-detail-kicker">A MEMORY FROM THIS MONTH</div><h3></h3><div class="u-story u-month-moment-text"></div></section>':'')+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uComplete">'+(completed.has(st.n)?'✓ المحطة مكتملة':'إنهاء المحطة وفتح التالية ←')+'</button></div>';
   body.querySelector('.u-story').textContent=st.text;
   if(monthMoment){body.querySelector('.u-month-moment h3').textContent=monthMoment.title;body.querySelector('.u-month-moment-text').textContent=monthMoment.text;}
   body.querySelector('#uBack').onclick=closePanel;
-  body.querySelector('#uNext').onclick=()=>openStory(stories[st.n%12]);
+  const completeButton=body.querySelector('#uComplete');
+  completeButton.disabled=completed.has(st.n);
+  completeButton.onclick=()=>{
+   if(st.n!==completed.size+1||completed.has(st.n))return;
+   completed.add(st.n);localStorage.setItem(progressKey,JSON.stringify([...completed].sort((a,b)=>a-b)));
+   closePanel();updateMap();window.scrollTo({top:0,behavior:'smooth'});
+  };
   panel.classList.add('open');document.body.style.overflow='hidden';
  }
  function closePanel(){panel.classList.remove('open');document.body.style.overflow=''}
  document.getElementById('uClose').onclick=closePanel;
  panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
- const last=document.createElement('button');last.className='u-node';last.innerHTML='<span class="u-icon">💌</span><strong>الرسالة الأخيرة</strong><small>آخر محطة في الرحلة</small>';
+ const last=document.createElement('button');last.className='u-node u-final-node';last.type='button';last.innerHTML='<span class="u-station-number">13</span><span class="u-icon">💌</span><strong>الرسالة الأخيرة</strong><small>المحطة الأخيرة</small>';
  last.addEventListener('click',()=>{
-  body.innerHTML='<div class="u-final" style="display:block"><div class="u-detail-kicker">THE LAST DESTINATION</div><h2>قبل ما الرحلة تخلص…</h2><div class="u-final-text"></div><div class="u-detail-actions" style="justify-content:center"><button id="uPlay">تشغيل التسجيل الصوتي</button><button id="uBack">العودة للخريطة</button></div><p class="u-pending" id="uAudioStatus">التسجيل جاهز لما تضغطي تشغيل.</p></div>';
+  if(completed.size!==12)return;
+  body.innerHTML='<div class="u-final" style="display:block"><div class="u-detail-kicker">STATION 13 · THE LAST DESTINATION</div><h2>وصلنا لآخر الرحلة…</h2><div class="u-final-text"></div><div class="u-detail-actions" style="justify-content:center"><button id="uPlay">تشغيل التسجيل الصوتي</button><button id="uBack">العودة للخريطة</button></div><p class="u-pending" id="uAudioStatus">التسجيل جاهز لما تضغطي تشغيل.</p></div>';
   body.querySelector('.u-final-text').textContent=finalText;
   body.querySelector('#uBack').onclick=closePanel;
   body.querySelector('#uPlay').onclick=()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغطي تشغيل مرة تانية.')};
   panel.classList.add('open');document.body.style.overflow='hidden';
  });
- nodes.append(last);
+ nodes.append(last);updateMap();
  // All four special memories now live inside their correct month worlds (August–November).
  // Keep the original audio element available while the previous layout stays hidden.
  const audio=document.getElementById('voice');if(audio){audio.style.display='none';}
