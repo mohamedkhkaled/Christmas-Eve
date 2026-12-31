@@ -246,9 +246,6 @@ momentSection.className='section';
 momentSection.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">✦</div><div><h2>لحظات مش عايزين ننساها</h2><small>تفاصيل من حكايتنا</small></div></div>'+moments.map(m=>'<h3 style="color:#765735;margin-top:18px">'+m.title+'</h3><div class="story">'+m.text+'</div>').join('')+'</article>';
 list.append(momentSection);
 const ending=document.getElementById('ending');
-ending.classList.remove('end');ending.classList.add('section');ending.id='last-page';
-
-const ending=document.getElementById('ending');
 ending.classList.remove('end');ending.classList.add('section');ending.id='last-page';ending.style.display='none';
 const sourcePages=[...list.querySelectorAll(':scope > .section'),ending];
 const pageContents=sourcePages.map(section=>section.querySelector('.chapter,.final-card').cloneNode(true));
