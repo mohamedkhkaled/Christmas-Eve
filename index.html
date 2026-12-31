@@ -268,6 +268,7 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 .u-final{display:none;text-align:center}.u-final h2{font:700 clamp(28px,5vw,46px) Georgia,serif;color:#f5dba6}
 .u-final-text{text-align:right;white-space:pre-line;line-height:2.1;color:#f4e7d2;font-size:14px}
 @media(max-width:650px){.u-nodes{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.u-node{min-height:105px;border-radius:18px}.u-node .u-icon{font-size:26px}.u-island{padding:22px 10px;min-height:460px}.u-node:nth-child(n){transform:none}.u-story{font-size:14px}.u-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.u-photos img{max-height:230px}}
+.u-month-moment{margin-top:26px;padding:20px;border:1px solid rgba(241,211,156,.28);border-radius:18px;background:rgba(255,255,255,.045)}.u-month-moment h3{color:#f1d39c;margin:8px 0 12px;font-size:1.25rem}.u-month-moment-text{white-space:pre-wrap;line-height:2}
 </style></head>
 <body><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
@@ -427,8 +428,10 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  function openStory(st){
   const folder=String(st.n).padStart(2,'0')+'-'+['january','february','march','april','may','june','july','august','september','october','november','december'][st.n-1];
   const pics=(photoFiles[st.n]||[]).map(file=>'<img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من '+st.name+'" loading="lazy" onerror="this.remove()">').join('');
-  body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uNext">العالم التالي ←</button></div>';
+  const monthMoment=st.n>=8&&st.n<=11?moments[st.n-8]:null;
+  body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(monthMoment?'<section class="u-month-moment"><div class="u-detail-kicker">A MEMORY FROM THIS MONTH</div><h3></h3><div class="u-story u-month-moment-text"></div></section>':'')+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uNext">العالم التالي ←</button></div>';
   body.querySelector('.u-story').textContent=st.text;
+  if(monthMoment){body.querySelector('.u-month-moment h3').textContent=monthMoment.title;body.querySelector('.u-month-moment-text').textContent=monthMoment.text;}
   body.querySelector('#uBack').onclick=closePanel;
   body.querySelector('#uNext').onclick=()=>openStory(stories[st.n%12]);
   panel.classList.add('open');document.body.style.overflow='hidden';
@@ -445,15 +448,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   panel.classList.add('open');document.body.style.overflow='hidden';
  });
  nodes.append(last);
- // Extra memories are a separate discovery point, preserving their full text.
- const extra=document.createElement('button');extra.className='u-node';extra.innerHTML='<span class="u-icon">💫</span><strong>لحظات خاصة</strong><small>تفاصيل مش في الشهور</small>';
- extra.addEventListener('click',()=>{
-  body.innerHTML='<div class="u-detail-kicker">HIDDEN CONSTELLATION</div><h2>لحظات مش عايزين ننساها</h2>'+moments.map(m=>'<h3 style="color:#f1d39c;margin:22px 0 5px">'+m.title+'</h3><div class="u-story"></div>').join('');
-  body.querySelectorAll('.u-story').forEach((el,i)=>el.textContent=moments[i].text);
-  body.insertAdjacentHTML('beforeend','<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button></div>');body.querySelector('#uBack').onclick=closePanel;
-  panel.classList.add('open');document.body.style.overflow='hidden';
- });
- nodes.append(extra);
+ // All four special memories now live inside their correct month worlds (August–November).
  // Keep the original audio element available while the previous layout stays hidden.
  const audio=document.getElementById('voice');if(audio){audio.style.display='none';}
 })();
