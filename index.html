@@ -426,10 +426,8 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  const icons=['❄️','🏡','🎬','🚉','📱','🏕️','🌊','🌅','🌙','🍂','✨','🎄'];
  const themes=['ثلج وبداية جديدة','دفا البيت','ليلة سينما','طريق وحنين','رسائل بعيدة','يوم مختلف','بحر وغروب','سماء صيفية','ليالي هادية','ألوان الخريف','نجوم وذكريات','ليلة كريسماس'];
  const nodes=document.getElementById('uNodes');
- const progressKey='memoryUniverseCompleted2026';
- let completedStations=[];
- try{completedStations=JSON.parse(localStorage.getItem(progressKey)||'[]').filter(n=>Number.isInteger(n)&&n>=1&&n<=12)}catch(e){completedStations=[]}
- const completed=new Set(completedStations);
+ // Every new visit starts from station 1; progress is kept only during this visit.
+ const completed=new Set();
  const monthButtons=[];
  function updateMap(){
   monthButtons.forEach((b,i)=>{
@@ -465,7 +463,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   completeButton.disabled=completed.has(st.n);
   completeButton.onclick=()=>{
    if(st.n!==completed.size+1||completed.has(st.n))return;
-   completed.add(st.n);localStorage.setItem(progressKey,JSON.stringify([...completed].sort((a,b)=>a-b)));
+   completed.add(st.n);
    closePanel();updateMap();window.scrollTo({top:0,behavior:'smooth'});
   };
   panel.classList.add('open');document.body.style.overflow='hidden';
