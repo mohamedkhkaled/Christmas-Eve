@@ -182,6 +182,7 @@ list.append(momentSection);
 const ending=document.getElementById('ending');
 ending.classList.remove('end');ending.classList.add('section');ending.id='last-page';
 const sourcePages=[...list.querySelectorAll(':scope > .section'),ending];
+ending.style.display='none';
 const book=document.createElement('div');book.className='book-shell';book.innerHTML='<div class="book-left"><div class="book-left-inner"><div class="orn">✦ ❄ ✦</div><h2>Our Story</h2><p>اثنا عشر شهرًا<br>وتفاصيل كتير<br>وذكريات لسه عايشة.</p><div class="leafmark">CHRISTMAS EVE · 2026</div></div></div><div class="page-stack" id="pageStack"></div>';
 list.parentNode.insertBefore(book,list);
 const stack=book.querySelector('#pageStack');
@@ -203,7 +204,7 @@ function updateBook(){
  document.getElementById('pageCount').textContent=(pageIndex+1)+' / '+leaves.length;
  document.getElementById('prevPage').disabled=pageIndex===0;
  document.getElementById('nextPage').disabled=pageIndex===leaves.length;
- if(pageIndex===leaves.length)revealFinal();
+ if(pageIndex===leaves.length-1)revealFinal();
 }
 function turnNext(){if(pageIndex>=leaves.length)return;leaves[pageIndex].classList.add('turned');pageIndex++;updateBook();}
 function turnPrevious(){if(pageIndex<=0)return;pageIndex--;leaves[pageIndex].classList.remove('turned');updateBook();}
