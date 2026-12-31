@@ -485,6 +485,8 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   body.querySelector('#uBack').onclick=closePanel;
   body.querySelector('#uPlay').onclick=()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغطي تشغيل مرة تانية.')};
   panel.classList.add('open');document.body.style.overflow='hidden';
+  // Start audio immediately from the user's tap on station 13 itself.
+  playMemoryVoice(body.querySelector('#uAudioStatus'));
  });
  nodes.append(last);updateMap();
  // All four special memories now live inside their correct month worlds (August–November).
