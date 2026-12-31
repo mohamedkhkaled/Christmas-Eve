@@ -59,6 +59,66 @@ header{position:absolute;top:0;left:0;right:0;z-index:8;background:linear-gradie
 .footer{padding-top:15px}
 @media(max-width:650px){#chapters{padding:78px 7px 35px}.book-shell{padding:9px 7px 13px;border-radius:8px 13px 13px 8px}#chapter-list{height:76svh;min-height:540px}#chapter-list .section{padding:9px 13px}#chapter-list .chapter{padding:18px 15px}#chapter-list .story{font-size:14px;line-height:1.95}.book-controls{gap:9px}.book-controls button{padding:9px 14px;font-size:13px}.cover-wrap{width:min(74vw,340px);height:min(96vw,470px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* A physical open book: two facing pages and individually turning leaves */
+#chapters{padding:70px 12px 30px;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#39445a 0,#151e2d 55%,#090e17 100%)}
+#chapters .intro,#timeline{display:none!important}
+#chapter-list{display:none!important}
+.book-shell{width:min(96vw,1120px);height:min(76svh,760px);min-height:520px;margin:3vh auto 0;padding:0;position:relative;perspective:2200px;transform-style:preserve-3d;border-radius:10px 18px 18px 10px;background:linear-gradient(90deg,#694e30 0,#c2a16a 1.1%,#e9ddc2 2%,#f6edda 49.6%,#9c8159 50%,#f6edda 50.6%,#e9ddc2 98.5%,#765a37 100%);box-shadow:0 35px 90px #000b,0 5px 0 #b49460}
+.book-shell:before{content:"";position:absolute;z-index:20;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#8c704b,#f7edda 35%,#aa8d60 65%,#6b5235);box-shadow:0 0 15px #4d3926aa;pointer-events:none}
+.book-shell:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;border-radius:10px 18px 18px 10px;box-shadow:inset 0 0 0 1px #fff9,inset 0 0 28px #715b3c33}
+.book-left{position:absolute;left:0;top:0;width:50%;height:100%;padding:clamp(18px,3vw,42px);overflow:hidden;background:linear-gradient(90deg,#eee2c8,#fff7e8 88%,#d4c3a0);box-shadow:inset -12px 0 18px #806b4922}
+.book-left-inner{height:100%;border:1px solid #c7b28a88;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#7d6543}
+.book-left-inner .orn{font-size:30px;color:#b18c53}
+.book-left-inner h2{font:700 clamp(24px,4vw,42px) 'Playfair Display',serif;margin:20px 0;color:#765735}
+.book-left-inner p{font-size:13px;line-height:2;color:#86765e}
+.book-left-inner .leafmark{margin-top:auto;font:11px 'Playfair Display',serif;letter-spacing:3px;color:#a78a5c}
+.page-stack{position:absolute;right:0;top:0;width:50%;height:100%;transform-style:preserve-3d}
+.book-leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.2,.72,.15,1);cursor:pointer}
+.book-leaf.turned{transform:rotateY(-180deg)}
+.book-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;padding:clamp(16px,2.7vw,36px);background:linear-gradient(90deg,#e5d7b9 0,#fff8e9 5%,#fff8e9 96%,#d8c6a2 100%);color:#453728;box-shadow:inset 0 0 18px #806b4922}
+.book-face.front{border-left:1px solid #c1ad84}
+.book-face.back{transform:rotateY(180deg);background:linear-gradient(90deg,#d8c6a2,#fff8e9 5%,#fff8e9 95%,#e5d7b9);display:grid;place-items:center;text-align:center}
+.book-face.back .back-art{border:1px solid #c5ad7e;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#94764b}
+.book-face.back strong{font:700 28px 'Playfair Display',serif;margin:14px}
+.book-face.back small{letter-spacing:3px}
+.book-face .chapter{height:100%;min-height:0;overflow:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#453728}
+.book-face .chapter:after{content:"✦  CHRISTMAS EVE  ✦";display:block;text-align:center;color:#a1875c;font:10px 'Playfair Display',serif;letter-spacing:3px;margin:22px 0 0}
+.book-face .chapter-head{gap:10px;border-bottom:1px solid #b9a47e66;padding-bottom:12px;margin-bottom:14px}
+.book-face .chapter-head .number{width:36px;height:36px;font-size:11px;color:#987342;border-color:#b99a6577}
+.book-face .chapter h2,.book-face .chapter h3{color:#765735}
+.book-face .chapter small,.book-face .story,.book-face .note{color:#544638}
+.book-face .chapter h2{font-size:clamp(19px,2.6vw,28px)}
+.book-face .story{font-size:clamp(12px,1.45vw,15px);line-height:1.9}
+.book-face .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
+.book-face .photo{aspect-ratio:4/3;min-height:70px;padding:0;border:1px solid #ad956c;background:#d8c7a5}
+.book-face .final-card{min-height:100%!important;padding:12px 6px;background:transparent;border:0;color:#493b2b;text-align:center}
+.book-face .final-card h2{font-size:clamp(22px,3vw,34px);color:#8a673d}
+.book-face .final-message{font-size:clamp(11px,1.25vw,14px);line-height:1.8;margin:12px auto;color:#493b2b}
+.book-face .audio-status{color:#79664b}
+.book-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin:20px auto 0;color:#eadbbd}
+.book-controls button{border:1px solid #d8bd83;background:linear-gradient(135deg,#e8c987,#b98b50);color:#1b2430;border-radius:30px;padding:10px 24px;font-weight:800}
+.book-controls button:disabled{opacity:.3;cursor:not-allowed}
+#pageCount{font:12px 'Playfair Display',serif;letter-spacing:2px;min-width:78px;text-align:center}
+#chapters .footer{display:none}
+@media(max-width:650px){
+ #chapters{padding:65px 4px 22px}
+ .book-shell{width:98vw;height:74svh;min-height:510px;margin:2vh auto 0}
+ .book-shell:before{width:14px}
+ .book-left{padding:9px}
+ .book-left-inner{padding:8px}
+ .book-left-inner h2{font-size:23px}
+ .book-left-inner p{font-size:10px}
+ .book-face{padding:10px 9px}
+ .book-face .chapter-head{gap:7px;padding-bottom:8px;margin-bottom:9px}
+ .book-face .chapter-head .number{width:28px;height:28px}
+ .book-face .chapter h2{font-size:18px}
+ .book-face .story{font-size:11px;line-height:1.75}
+ .book-face .gallery{grid-template-columns:1fr;gap:5px}
+ .book-face .photo{aspect-ratio:16/9;max-height:120px}
+ .book-controls{gap:8px;margin-top:13px}
+ .book-controls button{padding:9px 13px;font-size:12px}
+}
 </style></head>
 <body><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
@@ -114,44 +174,46 @@ stories.forEach(s=>{
  const gallery=(photoFiles[s.n]||[]).map(file=>'<div class="photo"><img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من شهر '+s.name+'" loading="lazy" onerror="this.parentElement.remove()"></div>').join('');
  section.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">'+String(s.n).padStart(2,'0')+'</div><div><h2>'+s.name+'</h2><small>'+s.desc+'</small></div></div><div class="story">'+s.text+'</div>'+(gallery?'<div class="gallery">'+gallery+'</div>':'')+(s.pending?'<div class="note">هنضيف الحكاية والصور الأصلية لما نثبت ترتيبها.</div>':'')+'</article>';list.append(section);
 });
-const momentSection=document.createElement('section');momentSection.className='section';momentSection.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">✦</div><div><h2>لحظات مش عايزين ننساها</h2><small>تفاصيل من حكايتنا</small></div></div>'+moments.map(m=>'<h3 style="color:var(--gold);margin-top:28px">'+m.title+'</h3><div class="story">'+m.text+'</div>').join('')+'</article>';list.append(momentSection);
-list.append(momentSection);
-// Turn the existing chapters into an immersive, page-by-page 3D book.
-const ending=document.getElementById('ending');
-list.append(ending);
-ending.classList.remove('end');
-ending.classList.add('section');
-ending.id='last-page';
-ending.querySelector('.final-card').style.minHeight='100%';
-const shell=document.createElement('div');
-shell.className='book-shell';
-list.parentNode.insertBefore(shell,list);
-shell.appendChild(list);
-const controls=document.createElement('div');
-controls.className='book-controls';
-controls.innerHTML='<button id="prevPage" type="button">الصفحة السابقة</button><span id="pageCount"></span><button id="nextPage" type="button">الصفحة التالية</button>';
-shell.after(controls);
-const pages=[...list.querySelectorAll(':scope > .section')];
-let pageIndex=0;
-function showPage(next){
- if(next<0||next>=pages.length)return;
- const current=pages[pageIndex];
- if(current){current.classList.remove('active');current.classList.add('leaving');setTimeout(()=>current.classList.remove('leaving'),500);}
- pageIndex=next;
- pages[pageIndex].classList.add('active');
- document.getElementById('pageCount').textContent=(pageIndex+1)+' / '+pages.length;
- document.getElementById('prevPage').disabled=pageIndex===0;
- document.getElementById('nextPage').disabled=pageIndex===pages.length-1;
- if(pageIndex===pages.length-1)revealFinal();
-}
-document.getElementById('prevPage').addEventListener('click',()=>showPage(pageIndex-1));
-document.getElementById('nextPage').addEventListener('click',()=>showPage(pageIndex+1));
-showPage(0);
 
-document.getElementById('begin').addEventListener('click',()=>{const home=document.getElementById('home');home.classList.add('opening');setTimeout(()=>{home.style.display='none';document.getElementById('chapters').style.display='block';window.scrollTo({top:0,behavior:'instant'});},850);});
+const momentSection=document.createElement('section');
+momentSection.className='section';
+momentSection.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">✦</div><div><h2>لحظات مش عايزين ننساها</h2><small>تفاصيل من حكايتنا</small></div></div>'+moments.map(m=>'<h3 style="color:#765735;margin-top:18px">'+m.title+'</h3><div class="story">'+m.text+'</div>').join('')+'</article>';
+list.append(momentSection);
+const ending=document.getElementById('ending');
+ending.classList.remove('end');ending.classList.add('section');ending.id='last-page';
+const sourcePages=[...list.querySelectorAll(':scope > .section'),ending];
+const book=document.createElement('div');book.className='book-shell';book.innerHTML='<div class="book-left"><div class="book-left-inner"><div class="orn">✦ ❄ ✦</div><h2>Our Story</h2><p>اثنا عشر شهرًا<br>وتفاصيل كتير<br>وذكريات لسه عايشة.</p><div class="leafmark">CHRISTMAS EVE · 2026</div></div></div><div class="page-stack" id="pageStack"></div>';
+list.parentNode.insertBefore(book,list);
+const stack=book.querySelector('#pageStack');
+sourcePages.forEach((section,i)=>{
+ const leaf=document.createElement('div');leaf.className='book-leaf';leaf.dataset.page=i;
+ const front=document.createElement('div');front.className='book-face front';
+ const content=section.querySelector('.chapter,.final-card');
+ front.append(content.cloneNode(true));
+ const back=document.createElement('div');back.className='book-face back';
+ back.innerHTML='<div class="back-art"><span>✦</span><strong>'+ (i<12?stories[i].name:i===12?'Our Little Moments':'The Last Page') +'</strong><small>OUR STORY · 2026</small><span style="margin-top:22px;font-size:22px">❄</span></div>';
+ leaf.append(front,back);stack.append(leaf);
+});
+const leaves=[...stack.children];let pageIndex=0;
+leaves.forEach((leaf,i)=>{leaf.style.zIndex=String(leaves.length-i);leaf.addEventListener('click',()=>{if(i===pageIndex)turnNext();else if(i===pageIndex-1)turnPrevious();});});
+const controls=document.createElement('div');controls.className='book-controls';
+controls.innerHTML='<button id="prevPage" type="button">رجوع</button><span id="pageCount"></span><button id="nextPage" type="button">قلّبي الصفحة</button>';
+book.after(controls);
+function updateBook(){
+ document.getElementById('pageCount').textContent=(pageIndex+1)+' / '+leaves.length;
+ document.getElementById('prevPage').disabled=pageIndex===0;
+ document.getElementById('nextPage').disabled=pageIndex===leaves.length;
+ if(pageIndex===leaves.length)revealFinal();
+}
+function turnNext(){if(pageIndex>=leaves.length)return;leaves[pageIndex].classList.add('turned');pageIndex++;updateBook();}
+function turnPrevious(){if(pageIndex<=0)return;pageIndex--;leaves[pageIndex].classList.remove('turned');updateBook();}
+document.getElementById('prevPage').addEventListener('click',turnPrevious);
+document.getElementById('nextPage').addEventListener('click',turnNext);
+updateBook();
+document.getElementById('begin').addEventListener('click',()=>{const home=document.getElementById('home');home.classList.add('opening');setTimeout(()=>{home.style.display='none';document.getElementById('chapters').style.display='block';document.getElementById('chapters').scrollIntoView({behavior:'smooth'});},850);});
 let audioStarted=false;
 function startVoice(){if(audioStarted)return;audioStarted=true;const audio=document.getElementById('voice');audio.play().then(()=>document.getElementById('audioStatus').textContent='الفويس شغال مع ظهور الرسالة ❤️').catch(()=>document.getElementById('audioStatus').textContent='اضغطي تشغيل الفويس لو المتصفح منع التشغيل التلقائي.');}
 function revealFinal(){const el=document.getElementById('finalMessage');if(el.dataset.done)return;el.dataset.done='1';const words=finalText.split(' ');let i=0;startVoice();const timer=setInterval(()=>{if(i>=words.length){clearInterval(timer);return;}const span=document.createElement('span');span.textContent=words[i++]+' ';span.className='show';el.append(span);},115);}
-// The final page starts the voice when the reader reaches it.
+// The final page starts the voice when the reader turns to the final leaf.
 document.getElementById('replay').addEventListener('click',()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().catch(()=>document.getElementById('audioStatus').textContent='اضغطي مرة تانية لتشغيل الفويس.');});
 </script></body></html>
