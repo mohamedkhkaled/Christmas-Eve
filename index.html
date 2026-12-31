@@ -336,6 +336,7 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 
  <style>
  #universeRoot{visibility:hidden}
+ body.midnight-locked> :not(#midnightGate):not(#uFireworks){visibility:hidden!important;pointer-events:none!important}
  #midnightGate{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#283b55 0%,#111c2d 58%,#070d17 100%);color:#fff0d0;font-family:Cairo,system-ui,sans-serif;transition:opacity 1s ease}
  #midnightGate.gate-opening{opacity:0;pointer-events:none}
  #uCountdown{display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 36px;border:1px solid #f4d34eaa;border-radius:26px;background:#111c2deF;box-shadow:0 15px 55px #0009;color:#ffe36a;min-width:min(88vw,360px)}
@@ -346,7 +347,7 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
  @media(max-width:600px){#uCountdown{padding:25px 20px;gap:12px}#uCountdown strong{letter-spacing:2px}}
  </style>
 </head>
-<body><div class="snow"></div>
+<body class="midnight-locked"><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
 <section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">A CHRISTMAS EVE EXPERIENCE · 2026</div><div class="cover-wrap" id="coverWrap"><div class="book-cover" id="bookCover"><div class="cover-spine"></div><div class="cover-content"><div class="cover-ornament">✦ ❄ ✦</div><div class="cover-kicker">A STORY OF US</div><h1>Our<br>Story</h1><div class="cover-rule"></div><p>2026</p><div class="cover-bottom">CHRISTMAS EVE</div></div></div><div class="cover-pages"></div></div><p class="hero-caption">فيه حكايات بتتحكي... وفيه حكايات لازم ندخل جواها.</p><button class="primary" id="begin">افتحي الكتاب وادخلي الحكاية</button><div class="tiny" style="margin-top:15px">تجربة تفاعلية ثلاثية الأبعاد</div></div></section>
 <div id="chapters">
@@ -629,6 +630,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
    window.setTimeout(()=>{
     const gate=document.getElementById('midnightGate');
     const site=document.getElementById('universeRoot');
+    document.body.classList.remove('midnight-locked');
     if(site)site.style.visibility='visible';
     if(gate){gate.classList.add('gate-opening');window.setTimeout(()=>gate.remove(),1100);}
    },6500);
