@@ -566,6 +566,20 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   button.addEventListener('click',()=>{if(!button.disabled)openStory(st);});
   side.append(button);sideButtons.push({button,n});
  });
+ const backgroundMusic=new Audio('assets/John%20Michael%20Howell%20-%20Fairy%20(SPOTISAVER).mp3');
+ backgroundMusic.loop=true;
+ backgroundMusic.preload='auto';
+ backgroundMusic.volume=0.32;
+ let backgroundMusicStarted=false;
+ function startBackgroundMusic(){
+  if(backgroundMusicStarted)return;
+  const attempt=backgroundMusic.play();
+  if(attempt&&attempt.then)attempt.then(()=>{backgroundMusicStarted=true;}).catch(()=>{});
+ }
+ // Try autoplay immediately; if the browser blocks it, start on the visitor's first interaction.
+ startBackgroundMusic();
+ window.addEventListener('pointerdown',startBackgroundMusic,{once:true});
+ window.addEventListener('keydown',startBackgroundMusic,{once:true});
  const audio=document.getElementById('voice');
  if(audio){audio.style.display='none';document.body.append(audio);}
  function playMemoryVoice(status){
