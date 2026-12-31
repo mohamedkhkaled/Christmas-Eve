@@ -598,6 +598,32 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   if(playback&&playback.then)playback.then(()=>{if(status)status.textContent='التسجيل شغال';}).catch(()=>{if(status)status.textContent='تعذر تشغيل التسجيل. اضغطي على المحطة 13 مرة تانية.';});
  }
 
+
+ // Subtle celebratory fireworks across the site (no countdown or blocking screen).
+ const fireCanvas=document.createElement('canvas');
+ fireCanvas.id='siteFireworks';
+ fireCanvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;opacity:.9';
+ document.body.appendChild(fireCanvas);
+ const fireCtx=fireCanvas.getContext('2d');
+ let fwW=0,fwH=0,fwParticles=[];
+ function resizeFireworks(){const dpr=Math.min(window.devicePixelRatio||1,2);fwW=window.innerWidth;fwH=window.innerHeight;fireCanvas.width=Math.floor(fwW*dpr);fireCanvas.height=Math.floor(fwH*dpr);fireCtx.setTransform(dpr,0,0,dpr,0,0);}
+ window.addEventListener('resize',resizeFireworks);resizeFireworks();
+ function launchFirework(){
+  const x=fwW*(.12+Math.random()*.76),y=fwH*(.12+Math.random()*.48);
+  const colors=['#f5d58a','#f3a6b6','#b9d8ff','#fff0cf','#c8b5ff'];
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<34;i++){const a=Math.PI*2*i/34, speed=1.1+Math.random()*2.6;fwParticles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:48+Math.random()*22,max:70,color,size:1+Math.random()*1.7});}
+ }
+ let lastFirework=0;
+ function animateFireworks(now){
+  fireCtx.clearRect(0,0,fwW,fwH);
+  if(now-lastFirework>1250){launchFirework();lastFirework=now;}
+  fwParticles=fwParticles.filter(p=>p.life>0);
+  for(const p of fwParticles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;fireCtx.globalAlpha=Math.max(0,p.life/p.max);fireCtx.fillStyle=p.color;fireCtx.beginPath();fireCtx.arc(p.x,p.y,p.size,0,Math.PI*2);fireCtx.fill();}
+  fireCtx.globalAlpha=1;requestAnimationFrame(animateFireworks);
+ }
+ requestAnimationFrame(animateFireworks);
+
  updateMap();
 })();;
 </script></body></html>
