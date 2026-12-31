@@ -459,11 +459,6 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(monthMoment?'<section class="u-month-moment"><div class="u-detail-kicker">A MEMORY FROM THIS MONTH</div><h3></h3><div class="u-story u-month-moment-text"></div></section>':'')+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uComplete">'+(completed.has(st.n)?'✓ المحطة مكتملة':'إنهاء المحطة وفتح التالية ←')+'</button></div>';
   const storyText=body.querySelector('.u-story');
   storyText.textContent=st.text;
-  if(st.n===1){
-   storyText.style.cursor='pointer';
-   storyText.title='اضغط على الحكاية لتشغيل التسجيل الصوتي';
-   storyText.addEventListener('click',()=>playMemoryVoice(body.querySelector('#uAudioStatus')));
-  }
   if(monthMoment){body.querySelector('.u-month-moment h3').textContent=monthMoment.title;body.querySelector('.u-month-moment-text').textContent=monthMoment.text;}
   body.querySelector('#uBack').onclick=closePanel;
   const completeButton=body.querySelector('#uComplete');
