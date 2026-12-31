@@ -303,7 +303,28 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 .u-node-popup strong{display:block;font-size:13px}
 .u-node-popup small{font-size:11px;color:#52616b}
 @media(max-width:760px){.u-map-layout{grid-template-columns:1fr}.u-side-memories{order:2}#uLeafletMap{height:62vh;min-height:420px}.u-side-memories #uSideButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.u-side-station{margin:0;padding:8px}}
-</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+/* Fantasy adventure map with real place names */
+.u-game-map{max-width:1120px;margin:12px auto 24px;padding:0 12px}
+.u-map-art{position:relative;min-height:650px;overflow:hidden;border:2px solid #e7cc91;border-radius:30px;background:radial-gradient(ellipse at 15% 85%,#578b79 0 12%,transparent 13%),radial-gradient(ellipse at 72% 30%,#6d9b79 0 17%,transparent 18%),radial-gradient(ellipse at 50% 75%,#416f67 0 23%,transparent 24%),linear-gradient(155deg,#183f52 0%,#24566a 48%,#173b50 100%);box-shadow:inset 0 0 75px #071a2a99,0 24px 60px #0007}
+.u-map-art:before{content:"";position:absolute;inset:18px;border:1px dashed #f0d49a66;border-radius:24px;pointer-events:none}
+.u-map-art:after{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;background-image:radial-gradient(#f4dda8 1px,transparent 1px);background-size:27px 27px}
+.u-map-cloud{position:absolute;border-radius:50%;background:#d8c58b22;filter:blur(2px)}.cloud-a{width:240px;height:100px;top:9%;left:7%}.cloud-b{width:180px;height:80px;bottom:14%;right:10%}
+.u-sea-label{position:absolute;top:7%;right:7%;color:#b8d9d5;font:italic 13px Georgia;letter-spacing:3px;z-index:2}
+.u-thread{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.u-thread path{fill:none;stroke:#f2d28b;stroke-width:5;stroke-linecap:round;stroke-dasharray:3 12;filter:drop-shadow(0 2px 5px #091c2b);opacity:.95}
+.u-game-node{position:absolute;z-index:4;transform:translate(-50%,-50%);width:clamp(105px,14vw,145px);min-height:76px;padding:9px 8px;border:1px solid #f5dba6;border-radius:18px;background:linear-gradient(145deg,#f1d9a9,#c59b61);color:#173447;box-shadow:0 9px 20px #061b2a99;text-align:center;font-family:Cairo,system-ui,sans-serif;cursor:pointer}
+.u-game-node:before{content:"";position:absolute;inset:4px;border:1px solid #8a673d66;border-radius:13px;pointer-events:none}
+.u-game-node b{display:block;font-size:18px;line-height:1.2}.u-game-node small{display:block;font-size:10px;line-height:1.45;margin-top:4px;font-weight:700}
+.u-game-node.is-locked{opacity:.48;filter:grayscale(.7);cursor:not-allowed;background:linear-gradient(145deg,#87969a,#52616a)}
+.u-game-node.is-done{background:linear-gradient(145deg,#f8e7b6,#d8b66e);box-shadow:0 0 25px #f2d28b88}
+.u-game-node.final{width:126px;min-height:95px;border-radius:50%;background:radial-gradient(circle,#ffe6b3,#c77983);color:#4b2433}.u-game-node.final b{font-size:25px}
+.u-side-memories{position:absolute;z-index:5;left:3%;top:4%;width:180px;padding:12px;border:1px solid #e9d29c88;border-radius:17px;background:#0a283bdc;color:#fff0d0;direction:rtl}
+.u-side-memories strong{display:block;color:#f2d69b;font-size:12px;margin-bottom:7px}
+#uSideButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.u-side-station{border:1px solid #e9d29c66;background:#ffffff0c;color:#fff0d0;border-radius:10px;padding:7px 4px;font:700 11px Cairo;cursor:pointer}
+.u-side-station:disabled{opacity:.35;cursor:not-allowed}.u-side-station small{display:block;font-size:9px;color:#c9d4d0}
+.u-map-legend{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;border:1px solid #e8d09a88;border-radius:30px;padding:8px 16px;background:#0b293ddf;color:#f4dca8;font-size:12px}
+@media(max-width:650px){.u-map-art{min-height:590px;border-radius:20px}.u-game-node{width:102px;min-height:67px;padding:7px 5px;border-radius:14px}.u-game-node b{font-size:15px}.u-game-node small{font-size:9px}.u-side-memories{width:145px;left:3%;top:3%;padding:8px}.u-side-station{font-size:10px;padding:5px 2px}.u-thread path{stroke-width:7}.u-map-legend{font-size:10px;bottom:12px}}</style>
 </head>
 <body><div class="snow"></div>
 <header><div class="brand">CHRISTMAS EVE ✦</div><div class="tiny">A year, a thousand little memories</div></header>
@@ -315,7 +336,7 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 <section class="end" id="ending"><div class="final-card"><div class="eyebrow">THE LAST PAGE</div><h2>And that's our year…</h2><div class="tiny">آخر صفحة في حكاية 2026</div><div class="final-message" id="finalMessage"></div><div><button class="primary" id="replay">إعادة تشغيل الفويس</button></div><div class="audio-status" id="audioStatus">الصوت هيبدأ مع ظهور أول حرف من الرسالة.</div><audio id="voice" preload="auto" src="assets/Christmas%20eve.mp3"></audio></div></section>
 </div>
 <div class="footer">Made of memories ✦ Christmas Eve 2026</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
 <script>
 const stories = [
 {n:1,name:"يناير",desc:"بداية مش سهلة، ورجوع في آخر الشهر.",text:"بصراحة مفيش حاجة حصلت في الشهر ده أصلًا، إحنا رجعنا نتكلم في آخره 😂 قبلها كنا مبنتكلمش وقاطعين مع بعض، عشان كنتِ عاملالي بلوك بسبب إني كنت بهزر معاكي وإنتِ تعبانة وعندك برد. كانت فترة وحشة بالنسبالنا، وبداية سنة مش أحسن حاجة خالص، بس أهو حتى يناير اللي مكنش فيه ذكريات كتير كان بداية رجوعنا لبعض تاني 😂❤️",photos:0},
@@ -445,67 +466,54 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  root.innerHTML=`
  <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><div>2026 · TWELVE WORLDS</div></div>
  <section class="u-landing" id="uLanding"><div class="u-kicker">A YEAR MADE OF LITTLE WORLDS</div><div class="u-orbit"></div><h1>Memory Universe</h1><p>سنة كاملة، وكل شهر فيها عالم صغير مليان تفاصيل وذكريات. الرحلة مستنياكي…</p><button class="u-btn" id="uStart">ابدئي الرحلة ✦</button></section>
- <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>خريطة حقيقية للمنصورة ورأس البر، والمحطات بتتفتح بالترتيب.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div><div class="u-map-layout"><div id="uLeafletMap" aria-label="خريطة المنصورة ورأس البر"></div><aside class="u-side-memories" id="uSideMemories"><h3>ذكريات من غير موقع</h3><p>محطات جانبية خارج مسار الخريطة</p><div id="uSideButtons"></div></aside></div><div class="u-map-foot">✦ الخيط الذهبي بيربط المحطات بالترتيب · اضغطي على أي محطة متاحة ✦</div></section>
+ <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>عالم من الذكريات، مرسوم كخريطة مغامرة بين المنصورة ورأس البر.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div>
+ <div class="u-game-map"><div class="u-map-art"><div class="u-map-cloud cloud-a"></div><div class="u-map-cloud cloud-b"></div><div class="u-sea-label">RAS EL BAR · SEA WORLD</div><svg class="u-thread" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M95 445 C150 390 190 355 270 360 S390 445 470 390 S560 285 650 300 S770 390 835 300 S900 215 930 125" /></svg><div id="uGameNodes"></div><div class="u-side-memories"><strong>محطات جانبية · بدون مكان محدد</strong><div id="uSideButtons"></div></div><div class="u-map-legend">✦ اتبعي الخيط الذهبي محطة بمحطة ✦</div></div></div><div class="u-map-foot">✦ كل محطة بتفتح اللي بعدها بعد ما تخلصيها ✦</div></section>
  <div class="u-panel" id="uPanel"><article class="u-detail" id="uDetail"><button class="u-close" id="uClose" aria-label="إغلاق">×</button><div id="uDetailBody"></div></article></div>`;
  document.body.append(root);
  const panel=document.getElementById('uPanel'),body=document.getElementById('uDetailBody');
- const completed=new Set(),sideButtons=[],mapMarkers={};
- let map=null;
+ const completed=new Set(),sideButtons=[],nodeButtons={};
  const mapStops=[
-  {n:3,title:'Galaxy · مول الجامعة بلازا',coords:[31.0409,31.3568]},
-  {n:6,title:'Shelter · المشاية السفلية',coords:[31.0423,31.3768]},
-  {n:7,title:'رأس البر · البحر',coords:[31.5018,31.8397]},
-  {n:8,title:'Galaxy · الجزيرة بلازا',coords:[31.0444,31.3802]},
-  {n:9,title:'Cascade · برج النجوم',coords:[31.0462,31.3831]},
-  {n:10,title:'QWEST',coords:[31.0480,31.3792]},
-  {n:10,title:'Sequoia Cafe',coords:[31.0418,31.3658]},
-  {n:11,title:'Terras · مركب بيراميزا',coords:[31.0428,31.3778]},
-  {n:12,title:'Seemore · توريل',coords:[31.0495,31.3847]},
-  {n:13,title:'النهاية',coords:[31.0430,31.3710]}
+  {n:3,title:'Galaxy Cinema',sub:'مول الجامعة بلازا',x:27,y:59},
+  {n:6,title:'Shelter',sub:'المشاية السفلية · المنصورة',x:47,y:70},
+  {n:7,title:'رأس البر',sub:'البحر 🌊',x:73,y:79},
+  {n:8,title:'Galaxy Cinema',sub:'الجزيرة بلازا',x:84,y:58},
+  {n:9,title:'Cascade',sub:'برج النجوم · المنصورة',x:68,y:43},
+  {n:10,title:'QWEST + Sequoia',sub:'المكانين · المنصورة',x:47,y:43},
+  {n:11,title:'Terras',sub:'مركب بيراميزا',x:30,y:29},
+  {n:12,title:'Seemore',sub:'توريل · المنصورة',x:76,y:22},
+  {n:13,title:'النهاية ♥',sub:'الرسالة الأخيرة + التسجيل',x:91,y:13,final:true}
  ];
  function unlocked(n){return n<=completed.size+1;}
- function markerIcon(n,done,locked,final=false){
-  const cls=(done?'done ':'')+(locked?'locked ':'')+(final?'final':'');
-  const label=final?'♥':String(n);
-  return L.divIcon({className:'',html:'<div class="u-map-pin '+cls+'"><span>'+label+'</span></div>',iconSize:final?[48,48]:[39,39],iconAnchor:final?[24,43]:[19,35]});
- }
- function initMap(){
-  if(map||!window.L)return;
-  map=L.map('uLeafletMap',{scrollWheelZoom:false}).setView([31.26,31.59],9);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-  const routeCoords=mapStops.map(x=>x.coords);
-  L.polyline(routeCoords,{color:'#c99d50',weight:4,opacity:.95,dashArray:'9 9',lineCap:'round'}).addTo(map);
-  mapStops.forEach(stop=>{
-   const marker=L.marker(stop.coords,{icon:markerIcon(stop.n,false,stop.n!==13)}).addTo(map);
-   marker.bindPopup('<div class="u-node-popup"><strong>المحطة '+stop.n+' · '+stop.title+'</strong><small>اضغطي لفتح الذكرى</small></div>');
-   marker.on('click',()=>{
-    if(stop.n===13){if(completed.size===12)openFinal();return;}
-    if(unlocked(stop.n))openStory(stories[stop.n-1]);
-   });
-   (mapMarkers[stop.n]||(mapMarkers[stop.n]=[])).push({marker,stop});
+ function makeNode(stop){
+  const button=document.createElement('button');
+  button.className='u-game-node'+(stop.final?' final':'');
+  button.style.left=stop.x+'%';button.style.top=stop.y+'%';
+  button.innerHTML='<b>'+(stop.final?'✦ '+stop.title:stop.n+' · '+stop.title)+'</b><small>'+stop.sub+'</small>';
+  button.addEventListener('click',()=>{
+   if(stop.n===13){if(completed.size===12)openFinal();return;}
+   if(unlocked(stop.n))openStory(stories[stop.n-1]);
   });
-  map.fitBounds(L.latLngBounds(mapStops.map(x=>x.coords)).pad(.16));
-  updateMap();
+  document.getElementById('uGameNodes').append(button);
+  (nodeButtons[stop.n]||(nodeButtons[stop.n]=[])).push(button);
  }
  function updateMap(){
-  Object.keys(mapMarkers).forEach(key=>{
-   const n=Number(key),done=completed.has(n),locked=n===13?completed.size!==12:!unlocked(n);
-   mapMarkers[n].forEach(({marker})=>marker.setIcon(markerIcon(n,done,locked,n===13)));
+  Object.keys(nodeButtons).forEach(k=>{
+   const n=Number(k),done=completed.has(n),locked=n===13?completed.size!==12:!unlocked(n);
+   nodeButtons[n].forEach(button=>{button.classList.toggle('is-done',done);button.classList.toggle('is-locked',locked);button.disabled=locked;});
   });
   sideButtons.forEach(({button,n})=>{
    button.disabled=!unlocked(n);
    button.querySelector('small').textContent=completed.has(n)?'✓ اكتملت':unlocked(n)?'متاحة':'🔒 مقفولة';
   });
-  const progress=document.getElementById('uProgress');
-  if(progress)progress.textContent='أنجزتِ '+completed.size+' من 12 محطة';
+  document.getElementById('uProgress').textContent='أنجزتِ '+completed.size+' من 12 محطة';
  }
  document.getElementById('uStart').addEventListener('click',()=>{
   document.getElementById('uLanding').style.display='none';
   document.getElementById('uMap').style.display='block';
-  initMap();setTimeout(()=>map&&map.invalidateSize(),180);
   window.scrollTo({top:0,behavior:'smooth'});
  });
- function openStory(st){
+ mapStops.forEach(makeNode);
+  function openStory(st){
   if(st.n>completed.size+1||st.n<1)return;
   const folder=String(st.n).padStart(2,'0')+'-'+['january','february','march','april','may','june','july','august','september','october','november','december'][st.n-1];
   const pics=(photoFiles[st.n]||[]).map(file=>'<img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من '+st.name+'" loading="lazy" onerror="this.remove()">').join('');
@@ -530,13 +538,22 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   panel.classList.add('open');document.body.style.overflow='hidden';
   playMemoryVoice(body.querySelector('#uAudioStatus'));
  }
+
+ function openFinal(){
+  if(completed.size!==12)return;
+  body.innerHTML='<div class="u-final" style="display:block"><div class="u-detail-kicker">STATION 13 · THE LAST DESTINATION</div><h2>وصلنا لآخر الرحلة…</h2><div class="u-final-text"></div><div class="u-detail-actions" style="justify-content:center"><button id="uBack">العودة للخريطة</button></div><p class="u-pending" id="uAudioStatus">جاري تشغيل التسجيل...</p></div>';
+  body.querySelector('.u-final-text').textContent=finalText;
+  body.querySelector('#uBack').onclick=closePanel;
+  panel.classList.add('open');document.body.style.overflow='hidden';
+  playMemoryVoice(body.querySelector('#uAudioStatus'));
+ }
  function closePanel(){panel.classList.remove('open');document.body.style.overflow='';}
  document.getElementById('uClose').onclick=closePanel;
  panel.addEventListener('click',e=>{if(e.target===panel)closePanel();});
  const side=document.getElementById('uSideButtons');
  [1,2,4,5].forEach(n=>{
   const st=stories[n-1],button=document.createElement('button');
-  button.className='u-side-station';button.innerHTML='<b>'+n+'</b><span>'+st.name+'<small>محطة جانبية</small></span>';
+  button.className='u-side-station';button.innerHTML=n+' · '+st.name+'<small>محطة جانبية</small>';
   button.addEventListener('click',()=>{if(!button.disabled)openStory(st);});
   side.append(button);sideButtons.push({button,n});
  });
@@ -549,5 +566,6 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   const playback=audio.play();
   if(playback&&playback.then)playback.then(()=>{if(status)status.textContent='التسجيل شغال';}).catch(()=>{if(status)status.textContent='تعذر تشغيل التسجيل. اضغطي على المحطة 13 مرة تانية.';});
  }
+ updateMap();
 })();;
 </script></body></html>
