@@ -457,7 +457,13 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   const pics=(photoFiles[st.n]||[]).map(file=>'<img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من '+st.name+'" loading="lazy" onerror="this.remove()">').join('');
   const monthMoment=st.n>=8&&st.n<=11?moments[st.n-8]:null;
   body.innerHTML='<div class="u-detail-kicker">MEMORY WORLD · '+String(st.n).padStart(2,'0')+'</div><h2>'+st.name+'</h2><div class="u-desc">'+st.desc+'</div><div class="u-story"></div><div class="u-photos">'+pics+'</div>'+(monthMoment?'<section class="u-month-moment"><div class="u-detail-kicker">A MEMORY FROM THIS MONTH</div><h3></h3><div class="u-story u-month-moment-text"></div></section>':'')+(st.pending?'<div class="u-pending">لسه فيه تفاصيل وصور ممكن نضيفها للعالم ده.</div>':'')+'<div class="u-detail-actions"><button id="uBack">العودة للخريطة</button><button id="uComplete">'+(completed.has(st.n)?'✓ المحطة مكتملة':'إنهاء المحطة وفتح التالية ←')+'</button></div>';
-  body.querySelector('.u-story').textContent=st.text;
+  const storyText=body.querySelector('.u-story');
+  storyText.textContent=st.text;
+  if(st.n===1){
+   storyText.style.cursor='pointer';
+   storyText.title='اضغط على الحكاية لتشغيل التسجيل الصوتي';
+   storyText.addEventListener('click',()=>playMemoryVoice(body.querySelector('#uAudioStatus')));
+  }
   if(monthMoment){body.querySelector('.u-month-moment h3').textContent=monthMoment.title;body.querySelector('.u-month-moment-text').textContent=monthMoment.text;}
   body.querySelector('#uBack').onclick=closePanel;
   const completeButton=body.querySelector('#uComplete');
@@ -480,14 +486,22 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   finalMessage.textContent=finalText;
   finalMessage.style.cursor='pointer';
   finalMessage.title='اضغط على الرسالة لتشغيل التسجيل الصوتي';
-  finalMessage.addEventListener('click',()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغط على الرسالة مرة تانية.')});
+   finalMessage.addEventListener('click',()=>playMemoryVoice(body.querySelector('#uAudioStatus')));
   body.querySelector('#uBack').onclick=closePanel;
   body.querySelector('#uPlay').onclick=()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغطي تشغيل مرة تانية.')};
   panel.classList.add('open');document.body.style.overflow='hidden';
  });
  nodes.append(last);updateMap();
  // All four special memories now live inside their correct month worlds (August–November).
- // Keep the original audio element available while the previous layout stays hidden.
- const audio=document.getElementById('voice');if(audio){audio.style.display='none';}
+ // Keep the audio element outside hidden page containers so mobile browsers can play it reliably.
+ const audio=document.getElementById('voice');
+ if(audio){audio.style.display='none';document.body.append(audio);}
+ function playMemoryVoice(status){
+  if(!audio)return;
+  if(status)status.textContent='جاري تشغيل التسجيل...';
+  audio.pause();audio.currentTime=0;audio.load();
+  const playback=audio.play();
+  if(playback&&playback.then)playback.then(()=>{if(status)status.textContent='التسجيل شغال ❤️';}).catch(()=>{if(status)status.textContent='تعذر تشغيل التسجيل. تأكد من الصوت وحاول مرة تانية.';});
+ }
 })();
 </script></body></html>
