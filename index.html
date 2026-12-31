@@ -472,7 +472,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
 (()=> {
  const root=document.createElement('div');root.id='universeRoot';
  root.innerHTML=`
- <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><div>2026 · TWELVE WORLDS</div></div>
+ <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><button id="uMusicToggle" type="button" style="border:1px solid #e8c987;border-radius:22px;background:#172c3dcc;color:#f5dfb2;padding:8px 14px;font:700 12px Cairo;cursor:pointer">▶ تشغيل الموسيقى</button></div>
  <section class="u-landing" id="uLanding"><div class="u-kicker">A YEAR MADE OF LITTLE WORLDS</div><div class="u-orbit"></div><h1>Memory Universe</h1><p>سنة كاملة، وكل شهر فيها عالم صغير مليان تفاصيل وذكريات. الرحلة مستنياكي…</p><button class="u-btn" id="uStart">ابدئي الرحلة ✦</button></section>
  <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>عالم من الذكريات، مرسوم كخريطة مغامرة بين المنصورة ورأس البر.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div>
  <div class="u-game-map"><div class="u-map-art"><div class="u-map-cloud cloud-a"></div><div class="u-map-cloud cloud-b"></div><div class="u-sea-label">RAS EL BAR · SEA WORLD</div><svg class="u-thread" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M270 354 C350 390 400 430 470 420 S660 520 730 474 S820 420 840 348 S760 260 680 258 S560 250 470 258 S350 220 300 174 S530 130 760 132" /></svg><div id="uGameNodes"></div><div class="u-map-legend">✦ اتبعي الخيط الذهبي محطة بمحطة ✦</div></div><div class="u-side-memories"><strong>محطات جانبية · بدون مكان محدد</strong><div id="uSideButtons"></div></div><div class="u-final-station-wrap"><button id="uFinalStation" class="u-final-station" disabled><b>✦ المحطة 13 · النهاية ♥</b><small>الرسالة الأخيرة + التسجيل · تُفتح بعد إكمال المحطات الـ12</small></button></div></div><div class="u-map-foot">✦ كل محطة بتفتح اللي بعدها بعد ما تخلصيها ✦</div></section>
@@ -485,8 +485,8 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   {n:6,title:'Shelter',sub:'المشاية السفلية · المنصورة',x:47,y:70},
   {n:7,title:'رأس البر',sub:'البحر 🌊',x:73,y:79},
   {n:8,title:'Galaxy Cinema',sub:'الجزيرة بلازا',x:84,y:58},
-  {n:9,title:'Cascade',sub:'برج النجوم · المنصورة',x:68,y:43},
-  {n:10,title:'QWEST + Sequoia',sub:'المكانين · المنصورة',x:47,y:43},
+  {n:9,title:'Cascade',sub:'برج النجوم · المنصورة',x:82,y:34},
+  {n:10,title:'QWEST + Sequoia',sub:'المكانين · المنصورة',x:35,y:48},
   {n:11,title:'Terras',sub:'مركب بيراميزا',x:30,y:29},
   {n:12,title:'Seemore',sub:'توريل · المنصورة',x:76,y:22},
    ];
@@ -567,20 +567,23 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   button.addEventListener('click',()=>{if(!button.disabled)openStory(st);});
   side.append(button);sideButtons.push({button,n});
  });
- const backgroundMusic=new Audio('assets/John%20Michael%20Howell%20-%20Fairy%20(SPOTISAVER).mp3');
+ const backgroundMusic=new Audio('https://mohamedkhkaled.github.io/Christmas-Eve/assets/John%20Michael%20Howell%20-%20Fairy%20(SPOTISAVER).mp3');
  backgroundMusic.loop=true;
  backgroundMusic.preload='auto';
- backgroundMusic.volume=0.32;
+ backgroundMusic.volume=0.42;
  let backgroundMusicStarted=false;
+ const musicButton=document.getElementById('uMusicToggle');
  function startBackgroundMusic(){
-  if(backgroundMusicStarted)return;
+  if(!backgroundMusic.paused&&!backgroundMusic.ended){backgroundMusicStarted=true;if(musicButton)musicButton.textContent='Ⅱ إيقاف الموسيقى';return;}
   const attempt=backgroundMusic.play();
-  if(attempt&&attempt.then)attempt.then(()=>{backgroundMusicStarted=true;}).catch(()=>{});
+  if(attempt&&attempt.then)attempt.then(()=>{backgroundMusicStarted=true;if(musicButton)musicButton.textContent='Ⅱ إيقاف الموسيقى';}).catch(()=>{backgroundMusicStarted=false;if(musicButton)musicButton.textContent='▶ اضغطي لتشغيل الموسيقى';});
  }
- // Try autoplay immediately; if the browser blocks it, start on the visitor's first interaction.
- startBackgroundMusic();
- window.addEventListener('pointerdown',startBackgroundMusic,{once:true});
- window.addEventListener('keydown',startBackgroundMusic,{once:true});
+ if(musicButton)musicButton.addEventListener('click',()=>{
+  if(backgroundMusic.paused)startBackgroundMusic();
+  else{backgroundMusic.pause();backgroundMusicStarted=false;musicButton.textContent='▶ تشغيل الموسيقى';}
+ });
+ backgroundMusic.addEventListener('error',()=>{if(musicButton)musicButton.textContent='تعذر تحميل الموسيقى';});
+ backgroundMusic.load();
  const audio=document.getElementById('voice');
  if(audio){audio.style.display='none';document.body.append(audio);}
  function playMemoryVoice(status){
