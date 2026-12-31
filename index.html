@@ -15,7 +15,7 @@
 <div class="intro">كل شهر هنا فصل لوحده. مش كل الفصول كانت سهلة، بس كل واحد فيهم ساب ذكرى تستاهل نفتكرها.</div>
 <nav class="timeline" id="timeline"></nav>
 <main id="chapter-list"></main>
-<section class="end" id="ending"><div class="final-card"><div class="eyebrow">THE LAST PAGE</div><h2>And that's our year…</h2><div class="tiny">آخر صفحة في حكاية 2026</div><div class="final-message" id="finalMessage"></div><div><button class="primary" id="replay">إعادة تشغيل الفويس</button></div><div class="audio-status" id="audioStatus">الصوت هيبدأ مع ظهور أول حرف من الرسالة.</div><audio id="voice" preload="auto" src="assets/finale-voice.mp3"></audio></div></section>
+<section class="end" id="ending"><div class="final-card"><div class="eyebrow">THE LAST PAGE</div><h2>And that's our year…</h2><div class="tiny">آخر صفحة في حكاية 2026</div><div class="final-message" id="finalMessage"></div><div><button class="primary" id="replay">إعادة تشغيل الفويس</button></div><div class="audio-status" id="audioStatus">الصوت هيبدأ مع ظهور أول حرف من الرسالة.</div><audio id="voice" preload="auto" src="assets/Christmas%20eve.mp3"></audio></div></section>
 </div>
 <div class="footer">Made of memories ✦ Christmas Eve 2026</div>
 <script>
@@ -40,12 +40,26 @@ const moments = [
 {title:"على ذوقك",text:"أول مرة ألبس عشانك؟ تؤتؤ، أول مرة ألبس على ذوقك، ومش آخر مرة والله 😂❤️ أنا حبيت الستايل بجد، بس أكتر حاجة حبيتها إنك إنتي اللي اخترتيه، وإنك شايفاني حلو في عينك. ودي بالنسبالي بالدنيا كلها. كان يوم تحفة، وهنا مصر وهنا قلبي وكداا بقاا 😂❤️ وكنتي زي القمر طبعًا، والراجل العبيط اللي صورنا صورة وحشة، بس على الأقل اتليست إنچجنا بعض وإحنا بنتصور 😂😂 وقولنا: البت دي بتاعتي، والواد ده بتاعي ❤️"}
 ];
 const finalText = "وبس كدا... خلصت حكاية سنة كاملة، سنة مكنتش سهلة خالص، ومكنتش كلها ضحك وخروجات وصور وذكريات حلوة. كان فيها خناق وزعل وبعد وقطع ورجوع، وكان فيها أيام نفسي أنساها، وأيام تانية نفسي أفضل أعيشها كل يوم من كتر ما كانت حلوة.\n\nبس عارفة؟ رغم كل اللي حصل، أنا مش ندمان على الذكريات دي ولا على أي لحظة جمعتنا. حتى الأيام الوحشة كان ليها مكان في حكايتنا، ويمكن من غيرها مكنّاش هنقدر نحس بقيمة الأيام الحلوة بالشكل ده.\n\nمن يناير وإحنا بنحاول نرجع لبعض، لحد آخر السنة بكل تفاصيلها، كل شهر كان ليه حكاية، وكل صورة وراها ذكرى، وكل ذكرى وراها إحساس أنا لسه فاكره.\n\nأنا مش عارف السنة الجاية مخبيالنا إيه، ولا عارف هنعدي بإيه، بس كل اللي أتمناه إننا نكون أهدى على بعض، ونفهم بعض أكتر، ونفضل نختار بعض حتى لما الدنيا تبقى صعبة.\n\nوعايزك تعرفي إن كل اللحظات اللي حكيتهالك دي مش مجرد صور قديمة بالنسبالي، دي حاجات عشتها وحبيتها، ولسه شايلها جوايا بكل تفاصيلها.\n\nشكرًا على كل يوم حلو، وكل ضحكة، وكل خروجة، وكل مرة حسستيني فيها إني محبوب. وشكرًا حتى على الحاجات الصغيرة اللي يمكن إنتي نسيتيها، بس أنا لسه فاكرها.\n\nسنة خلصت، بس حكايتنا لسه نفسي يكون ليها فصول كتير جاية.\n\nبحبك يا ياسمين، وعقبال سنين كتير نفضل نفتكرها سوا، ونقول فاكرة لما؟ ونضحك على كل اللي عدّى.\n\nHappy New Year يا حبيبي، وإن شاء الله السنة الجاية تكون أحن علينا، وتجمعنا على خير ❤️\n\nوبس.";
+const photoFiles = {
+1:["IMG-20260220-WA0003.jpg"],
+2:["IMG-20260122-WA0007.jpg","IMG-20260125-WA0011.jpg"],
+3:["IMG_20261231_211304.jpg"],
+4:[],
+5:["IMG-20260528-WA0020.jpg"],
+6:["IMG_20261231_211251.jpg"],
+7:["02.jpg"],
+8:["IMG-20260810-WA0012.jpg"],
+9:["IMG-20260906-WA0008.jpg"],
+10:["IMG-20261003-WA0010.jpg","IMG-20261103-WA0052.jpg"],
+11:["IMG-20261128-WA0048.jpg","IMG-20261128-WA0063.jpg"],
+12:["IMG-20261221-WA0081.jpg"]
+};
 const timeline=document.getElementById('timeline'), list=document.getElementById('chapter-list');
 stories.forEach(s=>{
  const card=document.createElement('a');card.className='month';card.href='#m'+s.n;card.innerHTML='<div class="num">CHAPTER '+String(s.n).padStart(2,'0')+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p>';timeline.append(card);
  const section=document.createElement('section');section.className='section';section.id='m'+s.n;
  const folder=String(s.n).padStart(2,'0')+'-'+['january','february','march','april','may','june','july','august','september','october','november','december'][s.n-1];
- const gallery=Array.from({length:s.photos},(_,i)=>'<div class="photo"><img src="photos/'+folder+'/photo-'+(i+1)+'.jpg" alt="ذكرى من شهر '+s.name+'" loading="lazy" onerror="this.parentElement.remove()"></div>').join('');
+ const gallery=(photoFiles[s.n]||[]).map(file=>'<div class="photo"><img src="photos/'+folder+'/'+encodeURIComponent(file)+'" alt="ذكرى من شهر '+s.name+'" loading="lazy" onerror="this.parentElement.remove()"></div>').join('');
  section.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">'+String(s.n).padStart(2,'0')+'</div><div><h2>'+s.name+'</h2><small>'+s.desc+'</small></div></div><div class="story">'+s.text+'</div>'+(gallery?'<div class="gallery">'+gallery+'</div>':'')+(s.pending?'<div class="note">هنضيف الحكاية والصور الأصلية لما نثبت ترتيبها.</div>':'')+'</article>';list.append(section);
 });
 const momentSection=document.createElement('section');momentSection.className='section';momentSection.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">✦</div><div><h2>لحظات مش عايزين ننساها</h2><small>تفاصيل من حكايتنا</small></div></div>'+moments.map(m=>'<h3 style="color:var(--gold);margin-top:28px">'+m.title+'</h3><div class="story">'+m.text+'</div>').join('')+'</article>';list.append(momentSection);
