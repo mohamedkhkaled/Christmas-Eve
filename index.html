@@ -476,7 +476,11 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  last.addEventListener('click',()=>{
   if(completed.size!==12)return;
   body.innerHTML='<div class="u-final" style="display:block"><div class="u-detail-kicker">STATION 13 · THE LAST DESTINATION</div><h2>وصلنا لآخر الرحلة…</h2><div class="u-final-text"></div><div class="u-detail-actions" style="justify-content:center"><button id="uPlay">تشغيل التسجيل الصوتي</button><button id="uBack">العودة للخريطة</button></div><p class="u-pending" id="uAudioStatus">التسجيل جاهز لما تضغطي تشغيل.</p></div>';
-  body.querySelector('.u-final-text').textContent=finalText;
+  const finalMessage=body.querySelector('.u-final-text');
+  finalMessage.textContent=finalText;
+  finalMessage.style.cursor='pointer';
+  finalMessage.title='اضغط على الرسالة لتشغيل التسجيل الصوتي';
+  finalMessage.addEventListener('click',()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغط على الرسالة مرة تانية.')});
   body.querySelector('#uBack').onclick=closePanel;
   body.querySelector('#uPlay').onclick=()=>{const a=document.getElementById('voice');a.currentTime=0;a.play().then(()=>body.querySelector('#uAudioStatus').textContent='التسجيل شغال ❤️').catch(()=>body.querySelector('#uAudioStatus').textContent='المتصفح منع التشغيل، اضغطي تشغيل مرة تانية.')};
   panel.classList.add('open');document.body.style.overflow='hidden';
