@@ -335,11 +335,15 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 @media(max-width:650px){.u-map-art{min-height:760px;border-radius:20px}.u-game-node{width:102px;min-height:67px;padding:7px 5px;border-radius:14px}.u-game-node b{font-size:15px}.u-game-node small{font-size:9px}.u-side-memories{width:calc(100% - 20px);margin:14px auto 48px;padding:10px}.u-side-station{font-size:11px;padding:8px 5px;min-height:46px}#uSideButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.u-thread path{stroke-width:7}.u-map-legend{font-size:10px;bottom:12px}}</style>
 
  <style>
- #uCountdown{position:fixed;z-index:10001;top:62px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:9px 19px;border:1px solid #f4d34eaa;border-radius:18px;background:#111c2deF;box-shadow:0 8px 28px #0007;color:#ffe36a;font-family:Cairo,system-ui,sans-serif;white-space:nowrap}
- #uCountdown span{font-size:12px;font-weight:700}
- #uCountdown strong{font-size:21px;letter-spacing:2px;color:#ffdf35;text-shadow:0 0 12px #ffd70088;font-variant-numeric:tabular-nums}
- #uFireworks{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none}
- @media(max-width:600px){#uCountdown{top:58px;gap:8px;padding:7px 13px}#uCountdown span{font-size:10px}#uCountdown strong{font-size:18px}}
+ #universeRoot{visibility:hidden}
+ #midnightGate{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#283b55 0%,#111c2d 58%,#070d17 100%);color:#fff0d0;font-family:Cairo,system-ui,sans-serif;transition:opacity 1s ease}
+ #midnightGate.gate-opening{opacity:0;pointer-events:none}
+ #uCountdown{display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 36px;border:1px solid #f4d34eaa;border-radius:26px;background:#111c2deF;box-shadow:0 15px 55px #0009;color:#ffe36a;min-width:min(88vw,360px)}
+ #uCountdown span{font-size:clamp(16px,3vw,21px);font-weight:700}
+ #uCountdown strong{font-size:clamp(38px,10vw,64px);letter-spacing:4px;color:#ffdf35;text-shadow:0 0 18px #ffd70088;font-variant-numeric:tabular-nums}
+ #midnightGate .gate-caption{color:#c8d1df;font-size:13px;line-height:2;margin-top:6px}
+ #uFireworks{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:20001;pointer-events:none}
+ @media(max-width:600px){#uCountdown{padding:25px 20px;gap:12px}#uCountdown strong{letter-spacing:2px}}
  </style>
 </head>
 <body><div class="snow"></div>
@@ -481,12 +485,16 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  const root=document.createElement('div');root.id='universeRoot';
  root.innerHTML=`
  <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><button id="uMusicToggle" type="button" style="border:1px solid #e8c987;border-radius:22px;background:#172c3dcc;color:#f5dfb2;padding:8px 14px;font:700 12px Cairo;cursor:pointer">▶ تشغيل الموسيقى</button></div>
- <div id="uCountdown" aria-live="polite"><span>العد التنازلي لحد 12</span><strong id="uCountdownTime">00:00:00</strong></div><canvas id="uFireworks" aria-hidden="true"></canvas>
+ 
  <section class="u-landing" id="uLanding"><div class="u-kicker">A YEAR MADE OF LITTLE WORLDS</div><div class="u-orbit"></div><h1>Memory Universe</h1><p>سنة كاملة، وكل شهر فيها عالم صغير مليان تفاصيل وذكريات. الرحلة مستنياكي…</p><button class="u-btn" id="uStart">ابدئي الرحلة ✦</button></section>
  <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>عالم من الذكريات، مرسوم كخريطة مغامرة بين المنصورة ورأس البر.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div>
  <div class="u-game-map"><div class="u-map-art"><div class="u-map-cloud cloud-a"></div><div class="u-map-cloud cloud-b"></div><div class="u-sea-label">RAS EL BAR · SEA WORLD</div><svg class="u-thread" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M270 354 C350 390 400 430 470 420 S660 520 730 474 S820 420 840 348 S760 260 680 258 S560 250 470 258 S350 220 300 174 S530 130 760 132" /></svg><div id="uGameNodes"></div><div class="u-map-legend">✦ اتبعي الخيط الذهبي محطة بمحطة ✦</div></div><div class="u-side-memories"><strong>محطات جانبية · بدون مكان محدد</strong><div id="uSideButtons"></div></div><div class="u-final-station-wrap"><button id="uFinalStation" class="u-final-station" disabled><b>✦ المحطة 13 · النهاية ♥</b><small>الرسالة الأخيرة + التسجيل · تُفتح بعد إكمال المحطات الـ12</small></button></div></div><div class="u-map-foot">✦ كل محطة بتفتح اللي بعدها بعد ما تخلصيها ✦</div></section>
  <div class="u-panel" id="uPanel"><article class="u-detail" id="uDetail"><button class="u-close" id="uClose" aria-label="إغلاق">×</button><div id="uDetailBody"></div></article></div>`;
  document.body.append(root);
+ const gate=document.createElement('div');gate.id='midnightGate';
+ gate.innerHTML='<div><div id="uCountdown" aria-live="polite"><span>المفاجأة هتبدأ عند 12 بالليل</span><strong id="uCountdownTime">00:00:00</strong></div><div class="gate-caption">استني اللحظة… أول ما العدّاد يخلص، الاحتفال هيبدأ والموقع هيفتح تلقائيًا ✨</div></div>';
+ const fireworksCanvas=document.createElement('canvas');fireworksCanvas.id='uFireworks';fireworksCanvas.setAttribute('aria-hidden','true');
+ document.body.append(gate,fireworksCanvas);
  const panel=document.getElementById('uPanel'),body=document.getElementById('uDetailBody');
  const completed=new Set(),sideButtons=[],nodeButtons={};
  const mapStops=[
@@ -613,7 +621,18 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   const minutes=Math.floor((remaining%3600000)/60000);
   const seconds=Math.floor((remaining%60000)/1000);
   if(countdownText)countdownText.textContent=[hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');
-  if(remaining<=0&&!fireworksStarted){fireworksStarted=true;if(countdown)countdownText.textContent='كل سنة وإنتوا طيبين!';launchFireworks();}
+  if(remaining<=0&&!fireworksStarted){
+   fireworksStarted=true;
+   if(countdown)countdown.querySelector('span').textContent='كل سنة وإنتوا طيبين! ❤️';
+   if(countdownText)countdownText.textContent='00:00:00';
+   launchFireworks();
+   window.setTimeout(()=>{
+    const gate=document.getElementById('midnightGate');
+    const site=document.getElementById('universeRoot');
+    if(site)site.style.visibility='visible';
+    if(gate){gate.classList.add('gate-opening');window.setTimeout(()=>gate.remove(),1100);}
+   },6500);
+  }
  }
  function launchFireworks(){
   const canvas=document.getElementById('uFireworks');if(!canvas)return;
