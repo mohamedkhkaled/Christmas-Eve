@@ -625,7 +625,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
 
  const countdown=document.getElementById('uCountdown');
  const countdownText=document.getElementById('uCountdownTime');
- const midnight=new Date(Date.now()-1000); // TEST: force countdown to zero
+ const midnight=new Date(2027,0,1,0,0,0,0); // Cairo/local midnight, Jan 1 2027
  let fireworksStarted=false;
  function updateCountdown(){
   const remaining=Math.max(0,midnight.getTime()-Date.now());
