@@ -335,8 +335,10 @@ body{background:#071525!important;color:#fff4df;overflow-x:hidden}
 @media(max-width:650px){.u-map-art{min-height:760px;border-radius:20px}.u-game-node{width:102px;min-height:67px;padding:7px 5px;border-radius:14px}.u-game-node b{font-size:15px}.u-game-node small{font-size:9px}.u-side-memories{width:calc(100% - 20px);margin:14px auto 48px;padding:10px}.u-side-station{font-size:11px;padding:8px 5px;min-height:46px}#uSideButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.u-thread path{stroke-width:7}.u-map-legend{font-size:10px;bottom:12px}}</style>
 
  <style>
- #universeRoot{visibility:hidden}
- body.midnight-locked> :not(#midnightGate):not(#uFireworks){visibility:hidden!important;pointer-events:none!important}
+ body.midnight-locked{overflow:hidden!important;background:#070d17!important}
+ body.midnight-locked> :not(#midnightGate):not(#uFireworks){display:none!important}
+ body.midnight-locked>#midnightGate{display:grid!important}
+ body.midnight-locked>#uFireworks{display:none}
  #midnightGate{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#283b55 0%,#111c2d 58%,#070d17 100%);color:#fff0d0;font-family:Cairo,system-ui,sans-serif;transition:opacity 1s ease}
  #midnightGate.gate-opening{opacity:0;pointer-events:none}
  #uCountdown{display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 36px;border:1px solid #f4d34eaa;border-radius:26px;background:#111c2deF;box-shadow:0 15px 55px #0009;color:#ffe36a;min-width:min(88vw,360px)}
