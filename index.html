@@ -599,7 +599,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  const backgroundMusic=new Audio('https://mohamedkhkaled.github.io/Christmas-Eve/assets/John%20Michael%20Howell%20-%20Fairy%20(SPOTISAVER).mp3');
  backgroundMusic.loop=true;
  backgroundMusic.preload='auto';
- backgroundMusic.volume=0.42;
+ backgroundMusic.volume=0.12;
  let backgroundMusicStarted=false;
  const musicButton=document.getElementById('uMusicToggle');
  function startBackgroundMusic(){
@@ -635,7 +635,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   if(countdownText)countdownText.textContent=[hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');
   if(remaining<=0&&!fireworksStarted){
    fireworksStarted=true;
-   if(countdown)countdown.querySelector('span').textContent='كل سنة وإنتوا طيبين! ❤️';
+   if(countdown)countdown.querySelector('span').textContent='كل سنة وانتي طيبة يا ياسمين💞';
    if(countdownText)countdownText.textContent='00:00:00';
    launchFireworks();
    window.setTimeout(()=>{
