@@ -173,6 +173,41 @@ header{position:absolute;top:0;left:0;right:0;z-index:8;background:linear-gradie
  .book-dedication p{font-size:10px}
 }
 
+/* Fairytale pop-up paper world */
+.popup-scene{height:clamp(125px,22vh,190px);position:relative;isolation:isolate;perspective:900px;transform-style:preserve-3d;overflow:visible;margin:-4px -3px 15px;border-bottom:1px solid #bda77e88;background:linear-gradient(#dce8e5 0%,#f8edcf 78%,#d8c69f 100%);border-radius:4px 4px 0 0}
+.popup-scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(165deg,#b5c5a0,#839a79);clip-path:polygon(0 55%,18% 20%,36% 48%,58% 8%,78% 45%,100% 18%,100% 100%,0 100%);transform:translateZ(5px);box-shadow:0 -5px 10px #687c5740}
+.popup-scene .sun{position:absolute;right:13%;top:12%;width:32px;height:32px;border-radius:50%;background:#f4d88e;box-shadow:0 0 24px #f4d88e99;transform:translateZ(12px)}
+.popup-scene .cloud{position:absolute;top:22%;left:15%;width:58px;height:16px;border-radius:30px;background:#fffaf0;box-shadow:14px -9px 0 -2px #fffaf0,30px 0 0 -3px #fffaf0;transform:translateZ(18px)}
+.popup-scene .cloud.c2{left:58%;top:10%;transform:scale(.7) translateZ(24px)}
+.popup-scene .pop-house{position:absolute;z-index:4;bottom:22%;left:50%;width:105px;height:77px;transform:translateX(-50%) translateZ(48px);transform-style:preserve-3d;filter:drop-shadow(7px 9px 3px #4a463a55);animation:houseRise .8s cubic-bezier(.2,.8,.2,1) both}
+.popup-scene .house-body{position:absolute;bottom:0;left:12px;width:82px;height:54px;background:linear-gradient(90deg,#e9cfa4,#fff0ce 55%,#d7b98b);border:1px solid #a78358;box-shadow:inset -7px 0 #b88f61;transform:rotateY(-7deg)}
+.popup-scene .roof{position:absolute;left:4px;top:0;width:98px;height:42px;background:linear-gradient(120deg,#9b5146,#c8795d 55%,#804039);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 1px #54352d);transform:translateZ(8px)}
+.popup-scene .door{position:absolute;bottom:0;left:45px;width:19px;height:34px;border-radius:9px 9px 0 0;background:#79533c;border:2px solid #f0d9ae}
+.popup-scene .window{position:absolute;bottom:24px;width:15px;height:17px;background:#9cc6c4;border:3px solid #fff0cb;box-shadow:0 0 8px #f6dfa5}
+.popup-scene .window.w1{left:20px}.popup-scene .window.w2{right:20px}
+.popup-scene .pop-house.small{z-index:3;left:18%;bottom:18%;transform:translateZ(22px) scale(.67);animation-delay:.12s}
+.popup-scene .pop-house.small.right{left:auto;right:5%;transform:translateZ(30px) scale(.58);animation-delay:.2s}
+.popup-scene .tree{position:absolute;z-index:5;bottom:18%;left:8%;width:32px;height:65px;transform:translateZ(55px);filter:drop-shadow(4px 5px 2px #34433155);animation:treeRise .75s .1s both}
+.popup-scene .tree:before{content:"";position:absolute;inset:0 0 10px;background:linear-gradient(90deg,#456b55,#78996a);clip-path:polygon(50% 0,100% 48%,76% 48%,100% 78%,65% 78%,65% 100%,35% 100%,35% 78%,0 78%,24% 48%,0 48%)}
+.popup-scene .tree:after{content:"";position:absolute;bottom:0;left:13px;width:7px;height:16px;background:#79583d}
+.popup-scene .tree.t2{left:auto;right:12%;transform:translateZ(70px) scale(.78)}
+.popup-scene .path{position:absolute;z-index:2;bottom:-1px;left:50%;width:48px;height:48%;background:#e5d0a6;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform:translateX(-50%) translateZ(20px)}
+.popup-scene .scene-label{position:absolute;z-index:6;left:8px;bottom:7px;color:#7e6949;font:9px 'Playfair Display',serif;letter-spacing:2px}
+.popup-scene .pop-house,.popup-scene .tree{transform-style:preserve-3d}
+@keyframes houseRise{from{translate:0 45px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes treeRise{from{translate:0 35px;opacity:0}to{translate:0 0;opacity:1}}
+.popup-scene.scene-2 .house-body{background:linear-gradient(90deg,#e8c6a5,#fff0d6 55%,#c99b75)}
+.popup-scene.scene-2 .roof{background:linear-gradient(120deg,#586f88,#849db4 55%,#40546d)}
+.popup-scene.scene-3 .house-body{background:linear-gradient(90deg,#d8c7a8,#fff1d6 55%,#c6a77a)}
+.popup-scene.scene-3 .roof{background:linear-gradient(120deg,#7b5944,#b88b61 55%,#65432f)}
+.popup-scene.scene-7{background:linear-gradient(#c4e0e7,#f8e6c3 78%,#d7c49b)}
+.popup-scene.scene-7:before{background:linear-gradient(#8ebcc4,#4f8790);clip-path:polygon(0 35%,100% 12%,100% 100%,0 100%)}
+.popup-scene.scene-7 .pop-house{transform:translateX(-50%) translateZ(48px) scale(.75)}
+.popup-scene.scene-12{background:linear-gradient(#253c53,#e4c98e 85%,#b69a6b)}
+.popup-scene.scene-12 .sun{background:#f8df9d;box-shadow:0 0 30px #f6d99b}
+@media(max-width:650px){.popup-scene{height:125px;margin:-2px -2px 10px}.popup-scene .pop-house{transform:translateX(-50%) translateZ(38px) scale(.78)}.popup-scene .pop-house.small{transform:translateZ(18px) scale(.5)}.popup-scene .pop-house.small.right{transform:translateZ(22px) scale(.46)}.popup-scene .tree{transform:translateZ(45px) scale(.8)}}
+@media(prefers-reduced-motion:reduce){.popup-scene .pop-house,.popup-scene .tree{animation:none}}
+
 /* Show complete photographs without cropping */
 .printed-page .gallery{align-items:start;grid-auto-rows:auto}
 .printed-page .photo{aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important;padding:5px!important;display:flex;align-items:center;justify-content:center;overflow:visible;background:#e5d8bf}
@@ -255,6 +290,9 @@ list.parentNode.insertBefore(book,list);
 const leftPage=book.querySelector('#leftPage'),rightPage=book.querySelector('#rightPage'),turningLeaf=book.querySelector('#turningLeaf');
 function makePage(content,number){
  const wrap=document.createElement('div');wrap.className='printed-page';
+ const scene=document.createElement('div');scene.className='popup-scene scene-'+(((number-1)%12)+1);
+ scene.innerHTML='<div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div><div class="tree"></div><div class="tree t2"></div><div class="path"></div><div class="pop-house small"><div class="roof"></div><div class="house-body"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></div></div><div class="pop-house small right"><div class="roof"></div><div class="house-body"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></div></div><div class="pop-house"><div class="roof"></div><div class="house-body"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></div></div><div class="scene-label">A LITTLE WORLD OF MEMORIES</div>';
+ wrap.append(scene);
  const copy=content.cloneNode(true);wrap.append(copy);
  const folio=document.createElement('div');folio.className='folio';folio.textContent=String(number).padStart(2,'0')+'  ·  OUR STORY';wrap.append(folio);
  return wrap;
