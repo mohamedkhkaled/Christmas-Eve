@@ -44,7 +44,8 @@ const timeline=document.getElementById('timeline'), list=document.getElementById
 stories.forEach(s=>{
  const card=document.createElement('a');card.className='month';card.href='#m'+s.n;card.innerHTML='<div class="num">CHAPTER '+String(s.n).padStart(2,'0')+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p>';timeline.append(card);
  const section=document.createElement('section');section.className='section';section.id='m'+s.n;
- const gallery=Array.from({length:s.photos},(_,i)=>'<div class="photo"><span>صورة '+(i+1)+'<br>هتتحط هنا</span></div>').join('');
+ const folder=String(s.n).padStart(2,'0')+'-'+['january','february','march','april','may','june','july','august','september','october','november','december'][s.n-1];
+ const gallery=Array.from({length:s.photos},(_,i)=>'<div class="photo"><img src="photos/'+folder+'/photo-'+(i+1)+'.jpg" alt="ذكرى من شهر '+s.name+'" loading="lazy" onerror="this.parentElement.remove()"></div>').join('');
  section.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">'+String(s.n).padStart(2,'0')+'</div><div><h2>'+s.name+'</h2><small>'+s.desc+'</small></div></div><div class="story">'+s.text+'</div>'+(gallery?'<div class="gallery">'+gallery+'</div>':'')+(s.pending?'<div class="note">هنضيف الحكاية والصور الأصلية لما نثبت ترتيبها.</div>':'')+'</article>';list.append(section);
 });
 const momentSection=document.createElement('section');momentSection.className='section';momentSection.innerHTML='<article class="chapter"><div class="chapter-head"><div class="number">✦</div><div><h2>لحظات مش عايزين ننساها</h2><small>تفاصيل من حكايتنا</small></div></div>'+moments.map(m=>'<h3 style="color:var(--gold);margin-top:28px">'+m.title+'</h3><div class="story">'+m.text+'</div>').join('')+'</article>';list.append(momentSection);
