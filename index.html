@@ -220,6 +220,14 @@ header{position:absolute;top:0;left:0;right:0;z-index:8;background:linear-gradie
  .printed-page .photo img{width:100%;height:auto!important;max-height:230px;object-fit:contain!important}
  .turn-face .printed-page .photo img{max-height:230px}
 }
+/* Dedicated clear spaces for side memories and the final destination */
+.u-game-map{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.u-map-art{width:100%;min-height:760px;flex:none;isolation:isolate}
+.u-side-memories{display:block!important;position:relative!important;inset:auto!important;clear:both;width:100%!important;max-width:none!important;margin:0!important;z-index:1!important}
+.u-final-station-wrap{display:block;position:relative;clear:both;width:100%;padding:0 0 12px}
+.u-final-station{display:block;width:100%;min-height:86px;border:1px solid #f2d49a;border-radius:18px;padding:15px;background:linear-gradient(135deg,#7d4658,#392b45);color:#fff0d0;text-align:center;box-shadow:0 12px 28px #0005;font-family:Cairo,system-ui,sans-serif}
+.u-final-station b{display:block;font-size:19px}.u-final-station small{display:block;font-size:12px;margin-top:5px;color:#f1d9c8}.u-final-station:disabled{opacity:.55;filter:grayscale(.65);cursor:not-allowed}.u-final-station.ready{background:linear-gradient(135deg,#f1d9a9,#c58b8c);color:#38283a;box-shadow:0 0 30px #f2d28b66}.u-final-station.ready small{color:#493342}
+@media(max-width:650px){.u-map-art{min-height:760px}.u-side-memories{width:100%!important;margin:0!important}.u-final-station b{font-size:17px}}
 </style>
 <style id="memory-universe-style">
 #home,#chapters,body>header,body>.footer{display:none!important}
@@ -467,7 +475,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
  <div class="u-top"><div class="u-brand">✦ MEMORY UNIVERSE</div><div>2026 · TWELVE WORLDS</div></div>
  <section class="u-landing" id="uLanding"><div class="u-kicker">A YEAR MADE OF LITTLE WORLDS</div><div class="u-orbit"></div><h1>Memory Universe</h1><p>سنة كاملة، وكل شهر فيها عالم صغير مليان تفاصيل وذكريات. الرحلة مستنياكي…</p><button class="u-btn" id="uStart">ابدئي الرحلة ✦</button></section>
  <section class="u-map" id="uMap"><div class="u-map-head"><div class="u-kicker">THE 13 STOPS JOURNEY</div><h2>خريطة الرحلة</h2><p>عالم من الذكريات، مرسوم كخريطة مغامرة بين المنصورة ورأس البر.</p><div class="u-progress" id="uProgress">أنجزتِ 0 من 12 محطة</div></div>
- <div class="u-game-map"><div class="u-map-art"><div class="u-map-cloud cloud-a"></div><div class="u-map-cloud cloud-b"></div><div class="u-sea-label">RAS EL BAR · SEA WORLD</div><svg class="u-thread" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M270 354 C350 390 400 430 470 420 S660 520 730 474 S820 420 840 348 S760 260 680 258 S560 250 470 258 S350 220 300 174 S530 130 760 132 S850 430 890 500" /></svg><div id="uGameNodes"></div><div class="u-map-legend">✦ اتبعي الخيط الذهبي محطة بمحطة ✦</div></div><div class="u-side-memories"><strong>محطات جانبية · بدون مكان محدد</strong><div id="uSideButtons"></div></div></div><div class="u-map-foot">✦ كل محطة بتفتح اللي بعدها بعد ما تخلصيها ✦</div></section>
+ <div class="u-game-map"><div class="u-map-art"><div class="u-map-cloud cloud-a"></div><div class="u-map-cloud cloud-b"></div><div class="u-sea-label">RAS EL BAR · SEA WORLD</div><svg class="u-thread" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M270 354 C350 390 400 430 470 420 S660 520 730 474 S820 420 840 348 S760 260 680 258 S560 250 470 258 S350 220 300 174 S530 130 760 132" /></svg><div id="uGameNodes"></div><div class="u-map-legend">✦ اتبعي الخيط الذهبي محطة بمحطة ✦</div></div><div class="u-side-memories"><strong>محطات جانبية · بدون مكان محدد</strong><div id="uSideButtons"></div></div><div class="u-final-station-wrap"><button id="uFinalStation" class="u-final-station" disabled><b>✦ المحطة 13 · النهاية ♥</b><small>الرسالة الأخيرة + التسجيل · تُفتح بعد إكمال المحطات الـ12</small></button></div></div><div class="u-map-foot">✦ كل محطة بتفتح اللي بعدها بعد ما تخلصيها ✦</div></section>
  <div class="u-panel" id="uPanel"><article class="u-detail" id="uDetail"><button class="u-close" id="uClose" aria-label="إغلاق">×</button><div id="uDetailBody"></div></article></div>`;
  document.body.append(root);
  const panel=document.getElementById('uPanel'),body=document.getElementById('uDetailBody');
@@ -481,8 +489,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   {n:10,title:'QWEST + Sequoia',sub:'المكانين · المنصورة',x:47,y:43},
   {n:11,title:'Terras',sub:'مركب بيراميزا',x:30,y:29},
   {n:12,title:'Seemore',sub:'توريل · المنصورة',x:76,y:22},
-  {n:13,title:'النهاية ♥',sub:'الرسالة الأخيرة + التسجيل',x:89,y:84,final:true}
- ];
+   ];
  function unlocked(n){return n<=completed.size+1;}
  function makeNode(stop){
   const button=document.createElement('button');
@@ -506,6 +513,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
    button.querySelector('small').textContent=completed.has(n)?'✓ اكتملت':unlocked(n)?'متاحة':'🔒 مقفولة';
   });
   document.getElementById('uProgress').textContent='أنجزتِ '+completed.size+' من 12 محطة';
+  const finalButton=document.getElementById('uFinalStation');if(finalButton){finalButton.disabled=completed.size!==12;finalButton.classList.toggle('ready',completed.size===12);}
  }
  document.getElementById('uStart').addEventListener('click',()=>{
   document.getElementById('uLanding').style.display='none';
@@ -513,6 +521,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   window.scrollTo({top:0,behavior:'smooth'});
  });
  mapStops.forEach(makeNode);
+ document.getElementById('uFinalStation').addEventListener('click',openFinal);
   function openStory(st){
   if(st.n>completed.size+1||st.n<1)return;
   const folder=String(st.n).padStart(2,'0')+'-'+['january','february','march','april','may','june','july','august','september','october','november','december'][st.n-1];
