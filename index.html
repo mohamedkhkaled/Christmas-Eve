@@ -516,6 +516,7 @@ document.getElementById('replay').addEventListener('click',()=>{const a=document
   const finalButton=document.getElementById('uFinalStation');if(finalButton){finalButton.disabled=completed.size!==12;finalButton.classList.toggle('ready',completed.size===12);}
  }
  document.getElementById('uStart').addEventListener('click',()=>{
+  startBackgroundMusic();
   document.getElementById('uLanding').style.display='none';
   document.getElementById('uMap').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
